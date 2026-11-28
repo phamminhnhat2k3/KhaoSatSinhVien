@@ -1,6 +1,6 @@
 # BÁO CÁO CÔNG VIỆC TUẦN 7
 
-**HOÀN THIỆN PHIẾU KHẢO SÁT VÀ LUỒNG PHẢN HỒI SINH VIÊN**
+Phiếu khảo sát và thao tác gửi bài của sinh viên
 
 Đề tài: Xây dựng website quản lý khảo sát và phản hồi của sinh viên về môn học
 
@@ -10,132 +10,84 @@ Giảng viên hướng dẫn: Ths. Đoàn Thanh Phong
 
 Thời gian báo cáo: 18/11/2026
 
-## 1. Mục tiêu tuần 7
+## 1. Công việc đặt ra trong tuần
 
-Sau khi xác định người nhận và phân công ở tuần 6, nhóm tiếp tục hoàn thiện phần sinh viên thực hiện khảo sát. Nội dung tuần này tập trung vào cách tìm phiếu cần làm, trả lời từng phần, lưu nháp và gửi bài. Nhóm cũng rà lại trường hợp thoát khi chưa lưu, gửi thiếu câu và mở lại phiếu đã kết thúc.
+Tuần 6 đã xử lý cách chọn sinh viên và giảng viên cho một đợt khảo sát. Sang tuần 7, nhóm làm phần sinh viên sử dụng phiếu: tìm đợt đang nhận bài, trả lời câu hỏi, lưu nháp và gửi. Nhóm thử thêm các tình huống thường gặp như rời trang khi chưa lưu, bỏ sót câu bắt buộc hoặc đang làm thì đợt hết hạn.
 
-Sắp xếp trang sinh viên theo công việc cần làm trước, giảm việc phải tìm trong nhiều đợt khảo sát.
+## 2. Danh sách khảo sát của sinh viên
 
-Làm rõ tên môn và giảng viên trong từng phần đánh giá, giữ đúng danh sách đã được chốt khi công bố.
+Sau khi đăng nhập, sinh viên thấy khoa, lớp hành chính và hệ học của tài khoản. Ngay bên dưới là số phiếu còn phải làm, phiếu đang lưu nháp và phiếu đã gửi. Các đợt còn hạn được đặt trước lịch sử. Đợt gần hạn có lối mở nhanh để sinh viên tiếp tục công việc đang dở.
 
-Kiểm tra bản nháp, dữ liệu trả lời và thao tác gửi một lần trong thời gian cho phép.
+Nhóm thêm bộ lọc theo học kỳ, tên đợt và trạng thái. Sinh viên có thể chọn riêng phiếu cần làm, bản nháp hoặc bài đã gửi. Với phiếu đã lưu nháp, nút trên danh sách ghi “Tiếp tục khảo sát” để người dùng biết câu trả lời cũ vẫn còn. Các đợt đã qua hạn được đưa vào lịch sử, tránh chiếm chỗ của phiếu đang cần hoàn thành.
 
-## 2. Sắp xếp danh sách khảo sát của sinh viên
+## 3. Cách trình bày phiếu
 
-Sau khi đăng nhập, sinh viên vào trang khảo sát của mình. Phần đầu thể hiện khoa, lớp và hệ học, giúp người dùng kiểm tra đang sử dụng đúng tài khoản. Các số đếm cho biết có bao nhiêu phiếu đang tiếp nhận, đang làm dở và đã hoàn thành.
+Phiếu có phần câu hỏi chung và các phần đánh giá theo môn nếu đợt được cấu hình để lấy ý kiến giảng dạy. Ở đầu mỗi phần theo môn, nhóm hiển thị cả tên môn lẫn tên giảng viên. Sinh viên học bốn môn trong học kỳ sẽ thấy các phần tương ứng với phân công đã chốt khi đợt được công bố. Nếu sinh viên có danh sách học riêng, phiếu dùng danh sách đó.
 
-Phiếu còn hạn được đặt ở nhóm cần xử lý. Phiếu gần hạn nhất có lối mở nhanh để sinh viên tiếp tục mà không phải tìm lại trong danh sách. Nếu đã có bản nháp, nút thao tác đổi thành tiếp tục khảo sát thay vì yêu cầu bắt đầu lại.
+Trên màn hình phiếu có nút chuyển qua lại giữa các phần. Nội dung vừa nhập vẫn còn khi chuyển phần trong cùng phiếu. Ở màn hình nhỏ, tên các phần được thu gọn để không kéo dài thành một hàng khó cuộn. Câu bắt buộc được đánh dấu ngay cạnh nội dung câu hỏi. Chỉ báo tiến độ cho biết phần nào còn thiếu, còn bước kiểm tra chính thức được thực hiện khi sinh viên bấm gửi.
 
-Sinh viên có thể lọc theo học kỳ, tên đợt và trạng thái. Các lối chọn nhanh gồm tất cả, cần làm, bản nháp và đã gửi. Lịch sử khảo sát được gom riêng để những phiếu cũ không chiếm phần lớn màn hình làm việc.
+Phiếu toàn trường chỉ dùng bộ câu hỏi chung. Ví dụ, một đợt hỏi về phòng học và thiết bị sẽ không tự hiện thêm giảng viên của các môn sinh viên đang học. Cách này giữ đúng phạm vi mà Admin đã chọn lúc tạo đợt.
 
-## 3. Nội dung phiếu và cách chuyển giữa các phần
+## 4. Nhập và kiểm tra câu trả lời
 
-Phiếu khảo sát được chia thành phần chung và phần đánh giá môn học hoặc giảng viên theo cấu hình của đợt. Phần chung dành cho những nội dung áp dụng cho toàn phiếu. Các phần giảng dạy ghi rõ tên môn và giảng viên để sinh viên biết đang nhận xét cho ai.
+Với câu thang điểm, phiếu dùng giới hạn và bước điểm của chính câu hỏi. Một câu có thể dùng thang 10, câu khác dùng thang 100. Dữ liệu ngoài khoảng hoặc không khớp bước điểm bị từ chối khi gửi. Câu một lựa chọn chỉ nhận một phương án đã có trong mẫu. Câu nhiều lựa chọn kiểm tra từng phương án được gửi lên ở máy chủ.
 
-Với lớp có bốn môn trong học kỳ, sinh viên thực hiện các phần được giao tương ứng. Nếu có thiết lập học riêng, danh sách phần đánh giá theo thiết lập đó tại thời điểm công bố. Không yêu cầu đánh giá những giảng viên chỉ cùng bộ môn nhưng không trực tiếp dạy sinh viên.
+Câu tự luận nhận góp ý bằng văn bản. Nếu câu này bắt buộc, một chuỗi chỉ có khoảng trắng chưa được tính là đã trả lời. Phiếu không yêu cầu sinh viên tự ghi tên hay mã số vào phần nhận xét. Khi còn thiếu câu bắt buộc, trang báo vị trí cần bổ sung và giữ các câu đã nhập. Máy chủ kiểm tra lại tất cả giá trị khi nhận bài, kể cả trường hợp dữ liệu được gửi không qua giao diện thông thường.
 
-Các nút chuyển phần giúp người dùng quay lại kiểm tra câu trả lời. Việc chuyển phần trong cùng phiếu không làm mất nội dung đang nhập. Trên màn hình nhỏ, cách chọn phần được thu gọn để không phải cuộn qua một hàng tên môn quá dài.
+## 5. Lưu nháp và quay lại làm tiếp
 
-Câu hỏi được đánh dấu bắt buộc ngay trong phiếu. Phần tiến độ hỗ trợ nhận biết còn nội dung chưa hoàn thành, nhưng không thay cho bước kiểm tra khi gửi. Sinh viên vẫn cần rà lại nhận xét của mình trước khi xác nhận gửi bài.
+Sinh viên có thể bấm lưu nháp khi chưa trả lời hết phiếu. Trang báo kết quả sau khi máy chủ ghi dữ liệu. Việc gõ thêm sau lần lưu đó chưa tự động được ghi lại. Người dùng cần bấm lưu lần nữa hoặc gửi bài. Khi mở lại một phiếu còn hạn, các câu đã lưu được nạp lên để sửa và làm tiếp.
 
-Khảo sát toàn trường chỉ có các nội dung chung đã cấu hình, chẳng hạn phòng học, thiết bị, thư viện hoặc chất lượng phục vụ. Phiếu này không tự thêm phần giảng viên chỉ vì sinh viên đang có phân công môn học trong học kỳ.
+Nhóm kiểm tra trường hợp rời trang khi có thay đổi chưa lưu. Hộp thoại cho phép ở lại, bỏ phần thay đổi mới hoặc lưu nháp nếu biểu mẫu hỗ trợ. Bỏ thay đổi mới không xóa bản nháp đã lưu từ trước. Nếu mất kết nối hoặc yêu cầu lưu thất bại, trang giữ nội dung đang nhập và báo lỗi để sinh viên thử lại. Chỉ khi có phản hồi thành công từ máy chủ, bản nháp mới được xem là đã lưu.
 
-## 4. Kiểm tra câu trả lời theo từng loại câu hỏi
+Bản nháp không được cộng vào số bài hoàn thành. Nếu đợt đã đóng trong lúc sinh viên còn bản nháp, bài đó vẫn là bài chưa gửi và không còn nút nộp. Trạng thái trên danh sách phải thể hiện điều này để người dùng không nhầm bản nháp với bài đã hoàn thành.
 
-Thang điểm: Nhập hoặc chọn điểm trong giới hạn được cấu hình. Điểm phải phù hợp với bước điểm của câu hỏi, không mặc định mọi câu đều dùng thang 10.
+## 6. Gửi bài và hạn nhận phản hồi
 
-Một lựa chọn: Chọn một phương án trong danh sách của mẫu. Máy chủ không chấp nhận giá trị nằm ngoài các phương án đã được tạo.
+Khi bấm gửi, máy chủ kiểm tra tài khoản, đợt được giao, thời gian mở và các câu trả lời. Sinh viên không thể tự đổi mã trong đường dẫn để làm phiếu của người khác. Một sinh viên chỉ gửi được một bài trong một đợt. Sau khi ghi bài thành công, trang chuyển phiếu sang lịch sử và không còn nút làm lại.
 
-Nhiều lựa chọn: Ghi nhận các phương án được chọn cho đúng câu hỏi. Kiểm tra danh sách gửi lên thay vì chỉ tin trạng thái các ô trên màn hình.
+Nút gửi bị khóa trong lúc chờ phản hồi để hạn chế bấm liên tiếp. Phía máy chủ vẫn phải chặn bài trùng, vì người dùng có thể tải lại trang hoặc mở cùng phiếu ở một tab khác. Nhóm thử gửi lại bài đã hoàn thành và kiểm tra số lượt nộp không tăng.
 
-Tự luận: Nhận góp ý bằng văn bản. Câu bắt buộc không được tính là đã trả lời nếu chỉ chứa khoảng trắng. Không yêu cầu ghi tên hoặc mã sinh viên vào nhận xét.
+Đợt chưa mở chỉ cho xem thông tin. Đợt đang mở mới cho lưu và gửi. Đợt hết hạn, đã đóng hoặc đã hủy không nhận thêm bài. Thời gian hiển thị theo múi giờ Việt Nam, còn quyết định có nhận bài hay không dựa trên thời gian ở máy chủ. Nhờ kiểm tra lại ngay lúc gửi, trường hợp mở phiếu trước hạn cuối nhưng bấm nộp sau khi hết hạn cũng được xử lý đúng.
 
-Khi gửi thiếu nội dung bắt buộc, hệ thống báo để sinh viên quay lại bổ sung. Việc kiểm tra được thực hiện cả ở giao diện và máy chủ. Do đó, thay đổi dữ liệu gửi bằng công cụ bên ngoài không được dùng để bỏ qua yêu cầu của mẫu.
+## 7. Theo dõi hoàn thành và quyền xem kết quả
 
-## 5. Lưu nháp và tiếp tục bài đang làm
+Hệ thống lưu trạng thái tham gia để biết sinh viên nào còn phiếu chưa nộp. Nội dung câu trả lời được quản lý riêng, vì vậy danh sách theo dõi tiến độ không mở ra nhận xét của từng người. Giảng viên chỉ xem kết quả tổng hợp thuộc phần mình trực tiếp dạy. Phần báo cáo chi tiết và điều kiện hiển thị kết quả sẽ được kiểm tra tiếp ở tuần sau.
 
-Sinh viên có thể lưu nháp trước khi hoàn thành toàn bộ câu hỏi. Bản nháp được lưu bằng nút thao tác và có thông báo kết quả. Chức năng này không được hiểu là mọi ký tự đều tự động lưu ngay khi gõ.
+## 8. Những trường hợp đã thử
 
-Khi quay lại phiếu còn mở, những câu trả lời đã lưu được nạp lại để tiếp tục. Người dùng có thể sửa bản nháp trước khi gửi chính thức. Thông báo lưu thành công giúp sinh viên biết thao tác đã được ghi nhận, còn phần thay đổi sau đó cần lưu lại nếu chưa gửi bài.
+Nhóm mở một phiếu đang nhận bài và đối chiếu phần chung cùng danh sách môn, giảng viên với phân công lúc công bố. Sau đó lưu nháp, thoát ra rồi đăng nhập lại để kiểm tra các câu đã lưu. Với câu bắt buộc bỏ trống hoặc điểm sai thang, hệ thống báo lỗi và chưa tính bài hoàn thành.
 
-Bản nháp không được tính là bài đã gửi trong số liệu hoàn thành. Nếu đợt khảo sát đã đóng hoặc hết hạn, việc còn bản nháp không làm phát sinh quyền gửi thêm. Trang danh sách cần thể hiện rõ trạng thái này để tránh hiểu nhầm đã hoàn thành.
+Nhóm thử gửi lại bài đã nộp, giữ phiếu mở đến khi đợt kết thúc và đổi đường dẫn sang phiếu của người khác. Cả ba trường hợp đều không tạo thêm bài. Việc đổi đường dẫn cũng không cho đọc bản nháp của tài khoản khác.
 
-Khi có thay đổi chưa lưu mà người dùng rời biểu mẫu, hệ thống đưa ra lựa chọn phù hợp để tiếp tục, bỏ thay đổi hoặc lưu nháp ở những biểu mẫu có hỗ trợ. Bấm bỏ thay đổi không đồng nghĩa xóa phần bản nháp đã lưu trước đó trên máy chủ.
+## 9. Kết quả và công việc tuần 8
 
-Với trường hợp mất kết nối hoặc lưu không thành công, trang báo lỗi và giữ nội dung đang nhập để người dùng thử lại. Chỉ khi máy chủ xác nhận thành công mới coi thao tác lưu nháp đã hoàn tất.
+Luồng sinh viên hiện đi được từ danh sách khảo sát đến lưu nháp và gửi bài. Tên môn, người dạy và trạng thái phiếu được đặt ở những chỗ sinh viên cần nhìn trước khi thao tác. Nhóm còn phải thử thêm mất kết nối lâu, dùng nhiều thiết bị cùng lúc và tải khi nhiều người truy cập. Các lần thử trên bộ dữ liệu mẫu chưa phản ánh đầy đủ tình huống triển khai toàn trường.
 
-## 6. Gửi bài và xử lý thời gian nhận khảo sát
+Tuần 8 nhóm chuyển sang phần theo dõi tiến độ và tổng hợp kết quả cho Admin, giảng viên, Trưởng khoa. Cùng lúc đó sẽ rà lại thông báo trên web, hồ sơ cá nhân và các bộ lọc của trang báo cáo.
 
-Trước khi ghi nhận bài chính thức, máy chủ kiểm tra tài khoản sinh viên, phiếu được giao, trạng thái đợt và câu trả lời. Sinh viên không thể thay mã đợt trong đường dẫn để gửi bài cho một khảo sát chưa được giao.
-
-Bài hợp lệ được ghi nhận cùng việc cập nhật trạng thái hoàn thành. Một sinh viên chỉ gửi một lần trong một đợt. Khi đã gửi thành công, nút thực hiện không còn xuất hiện và trang lịch sử ghi nhận phiếu đã hoàn thành.
-
-Trong lúc gửi, nút thao tác được khóa để hạn chế bấm liên tiếp. Phía máy chủ vẫn kiểm tra gửi trùng để tránh tạo hai bài nếu trình duyệt gửi lại yêu cầu. Tải lại trang hoặc mở phiếu ở tab khác không làm tăng số bài hoàn thành.
-
-Đợt chưa đến thời điểm mở chỉ hiển thị thông tin chờ bắt đầu. Đợt đang mở cho phép lưu và gửi theo quyền. Đợt đã hết hạn, đã đóng hoặc đã hủy không nhận thêm bài dù người dùng vẫn giữ màn hình phiếu từ trước.
-
-Ngày hạn gửi được hiển thị theo múi giờ Việt Nam. Kiểm tra thời gian dựa vào dữ liệu đợt ở máy chủ, không dựa riêng vào đồng hồ trên máy sinh viên. Trạng thái được kiểm tra lại khi gửi để xử lý trường hợp đang làm thì hết hạn.
-
-## 7. Theo dõi hoàn thành và giữ ẩn danh phản hồi
-
-Hệ thống lưu trạng thái tham gia của sinh viên để biết ai còn phiếu chưa hoàn thành. Nội dung bài trả lời được quản lý tách khỏi danh tính người gửi. Việc theo dõi tỷ lệ tham gia vì vậy không đồng nghĩa được phép xem câu trả lời theo tên sinh viên.
-
-Giảng viên sử dụng kết quả tổng hợp thuộc phần giảng dạy của mình. Phản hồi của các môn hoặc người dạy khác không được mở chỉ vì sử dụng cùng bộ câu hỏi. Phần trình bày báo cáo chi tiết và các điều kiện hiển thị kết quả tiếp tục được rà ở tuần sau.
-
-## 8. Các tình huống được đối chiếu
-
-Mở phiếu đang nhận: Hiện đúng phần chung và các môn, giảng viên đã giao cho sinh viên.
-
-Lưu rồi mở lại: Nạp lại phần đã lưu, cho phép tiếp tục trong thời gian đợt còn mở.
-
-Thiếu câu bắt buộc: Báo lỗi và giữ câu đã nhập, chưa ghi nhận hoàn thành.
-
-Điểm ngoài thang: Từ chối dữ liệu không đúng giới hạn hoặc bước điểm đã cấu hình.
-
-Gửi lại bài đã hoàn thành: Không tạo thêm bài và không tăng số lượt hoàn thành.
-
-Đợt kết thúc khi đang làm: Kiểm tra lại thời gian ở máy chủ và không nhận bài quá hạn.
-
-Truy cập phiếu người khác: Không cho đọc bản nháp hoặc gửi bài ngoài tài khoản được giao.
-
-## 9. Kết quả và nội dung cần kiểm tra thêm
-
-Luồng sinh viên đã có đủ các bước từ tìm phiếu đến lưu nháp và gửi bài. Tên môn và người dạy được trình bày theo từng phần, giúp người trả lời hạn chế nhầm đối tượng. Phiếu cũ được chuyển về lịch sử để trang làm việc tập trung vào khảo sát còn cần hoàn thành.
-
-Những tình huống mất kết nối kéo dài, dùng đồng thời nhiều thiết bị và số lượng người truy cập lớn vẫn cần kiểm tra thêm. Kết quả trên bộ dữ liệu mẫu chưa đủ để kết luận hệ thống đáp ứng việc triển khai đồng thời cho toàn trường.
-
-## 10. Kế hoạch tuần 8
-
-Tiếp tục phần theo dõi tiến độ và tổng hợp kết quả cho Admin, Giảng viên và Trưởng khoa. Rà cách trình bày biểu đồ, bộ lọc và phạm vi dữ liệu của từng vai trò.
-
-Kiểm tra thông báo trên web, hồ sơ cá nhân và các tình huống liên quan đến dữ liệu khảo sát. Những tuần sau dành cho chạy luồng tích hợp, chuẩn bị demo và hoàn thiện tài liệu trước khi nghiệm thu.
-
-## 11. Giao diện minh họa
+## 10. Hình ảnh minh họa
 
 ![Hình 1](anh_tuan5_6_7/tuan7_01_danh_sach.png)
 
-*Hình 1. Trang khảo sát sinh viên và các nhóm công việc cần thực hiện*
+*Hình 1. Danh sách khảo sát của sinh viên*
 
 ![Hình 2](anh_tuan5_6_7/tuan7_02_phieu.png)
 
-*Hình 2. Phiếu khảo sát với phần câu hỏi chung*
-
-## Giao diện minh họa tiếp theo
+*Hình 2. Câu hỏi chung trên phiếu*
 
 ![Hình 3](anh_tuan5_6_7/tuan7_03_giang_vien.png)
 
-*Hình 3. Phần đánh giá môn học và giảng viên thực dạy*
+*Hình 3. Phần môn học và giảng viên thực dạy*
 
 ![Hình 4](anh_tuan5_6_7/tuan7_04_ban_nhap.png)
 
-*Hình 4. Bản nháp và các câu trả lời được khôi phục khi tiếp tục*
-
-## Giao diện minh họa tiếp theo
+*Hình 4. Mở lại bản nháp để làm tiếp*
 
 ![Hình 5](anh_tuan5_6_7/tuan7_05_lich_su.png)
 
-*Hình 5. Lịch sử các phiếu sinh viên đã hoàn thành*
+*Hình 5. Lịch sử các phiếu đã gửi*
 
 ![Hình 6](anh_tuan5_6_7/tuan7_06_ket_thuc.png)
 
-*Hình 6. Danh sách khảo sát đã kết thúc và không còn nhận bài*
+*Hình 6. Đợt đã kết thúc và không còn nhận bài*

@@ -1,6 +1,6 @@
 # BÁO CÁO CÔNG VIỆC TUẦN 5
 
-**HOÀN THIỆN QUẢN TRỊ VÀ PHÂN QUYỀN KHẢO SÁT**
+Hoàn thiện trang quản trị và phân quyền khảo sát
 
 Đề tài: Xây dựng website quản lý khảo sát và phản hồi của sinh viên về môn học
 
@@ -10,132 +10,74 @@ Giảng viên hướng dẫn: Ths. Đoàn Thanh Phong
 
 Thời gian báo cáo: 04/11/2026
 
-## 1. Mục tiêu tuần 5
+## 1. Công việc đặt ra trong tuần
 
-Sau luồng khảo sát ban đầu ở tuần 4, nhóm tiếp tục rà lại phần quản trị và trách nhiệm của từng vai trò. Nội dung tuần này tập trung vào dữ liệu người dùng, phạm vi xem kết quả và cách xác định giảng viên được sinh viên đánh giá.
+Ở tuần trước, nhóm đã có luồng khảo sát cơ bản. Khi thử bằng nhiều tài khoản, phần quản trị còn dồn nhiều việc vào cùng một màn hình. Nhóm dành tuần 5 để sắp xếp lại các thao tác quản lý và xác định mỗi vai trò được xem, sửa những gì. Một việc cần làm rõ ngay là sinh viên đánh giá giảng viên nào khi cùng một môn có nhiều lớp học phần.
 
-Rà lại thao tác quản trị và giới hạn truy cập của bốn vai trò.
+## 2. Sắp xếp lại phần quản trị
 
-Xác định đúng môn học và giảng viên cần đánh giá trong từng phiếu.
+Nhóm tách việc tạo mẫu, tạo đợt và quản lý người dùng thành các trang riêng. Trang đầu của Admin chỉ để xem nhanh các đợt đang mở, đợt nháp và đi tới công việc cần xử lý. Cách sắp xếp này giúp phần biểu mẫu có đủ chỗ để nhập và kiểm tra dữ liệu, đồng thời trang đầu bớt dày đặc nút.
 
-## 2. Công việc đã triển khai
+Danh sách người dùng hiện quản lý sinh viên, giảng viên và người được giao quyền Trưởng khoa. Có thể tìm bằng tên, mã hoặc email. Các bộ lọc vai trò, khoa, lớp và trạng thái dùng chung với ô tìm kiếm. Chẳng hạn, chọn khoa Công nghệ thông tin rồi chọn Giảng viên sẽ thu hẹp danh sách trước khi tìm một người cụ thể. Bộ lọc lớp chỉ có ý nghĩa với sinh viên vì đây là lớp hành chính của họ.
 
-Phần quản trị: Tách các trang nghiệp vụ, bổ sung tìm kiếm và bộ lọc người dùng, cửa sổ thông tin và thao tác cập nhật.
+Trước đây, muốn xem kỹ một người phải rời danh sách. Nhóm đổi sang cửa sổ thông tin nằm giữa màn hình. Tab đầu cho biết hồ sơ và dữ liệu nghiệp vụ. Tab còn lại hiển thị thông tin đánh giá theo quyền của người xem. Cửa sổ có vùng cuộn riêng, đóng lại vẫn ở vị trí danh sách vừa xem. Với sinh viên, Admin thấy số phiếu và tình trạng hoàn thành, còn nội dung trả lời không được ghép với tên sinh viên. Với giảng viên, tab đánh giá lấy phần kết quả thuộc phạm vi giảng dạy của người đó.
 
-Phân quyền: Xác định trang làm việc và giới hạn truy cập cho bốn vai trò. Trưởng khoa chỉ tra cứu và xem kết quả của khoa.
+Admin quản lý mã nghiệp vụ, khoa, lớp, quyền và trạng thái tài khoản. Họ tên, số điện thoại và ảnh đại diện được sửa tại hồ sơ của chính người dùng. Khi cần ngừng quyền đăng nhập, Admin khóa tài khoản. Việc xóa một đối tượng đang liên kết với lớp, đợt hoặc bài khảo sát phải được kiểm tra để không làm hỏng dữ liệu cũ.
 
-Đánh giá giảng dạy: Tách phần chung với phần theo môn và người dạy. Danh sách đánh giá lấy từ phân công thực tế của sinh viên.
+Nhóm cũng rà lại phản hồi sau mỗi lần thêm, sửa, xóa. Thông báo ngắn xuất hiện ở góc phải dưới, nhiều thông báo liên tiếp được xếp lên và tự tắt sau khoảng năm giây. Khi nhập sai, thông báo nêu trường hoặc điều kiện cần sửa. Ở thư viện mẫu, mẫu chưa sử dụng có thể sửa hoặc xóa. Mẫu đã dùng trong một đợt được tạo phiên bản mới khi chỉnh sửa, nhờ đó câu hỏi của đợt cũ vẫn giữ nguyên.
 
-## 3. Phân định trách nhiệm của các vai trò
+## 3. Quyền của từng người dùng
 
-Quản trị viên: Quản lý học vụ, tài khoản, phân công, mẫu và đợt khảo sát. Kiểm tra đối tượng trước khi công bố, theo dõi tiến độ và xem bài gửi ẩn danh.
+Admin là người chuẩn bị dữ liệu học vụ, tài khoản, mẫu và đợt khảo sát. Kế hoạch khảo sát đã được đơn vị phụ trách duyệt trước khi nhập lên web. Trong hệ thống, Admin kiểm tra người nhận, xem trước phiếu rồi công bố đợt. Sau khi có bài gửi, Admin theo dõi tiến độ và xem phản hồi ẩn danh.
 
-Sinh viên: Xem phiếu được giao, trả lời các phần đúng môn và giảng viên, lưu nháp bằng nút bấm và gửi một lần trong thời gian mở.
+Sinh viên đăng nhập để xem những phiếu được giao cho mình. Trong thời gian đợt còn mở, sinh viên có thể làm bài, lưu nháp và gửi một lần. Phần đánh giá giảng dạy trên phiếu phải khớp với môn và giảng viên sinh viên thực sự học.
 
-Giảng viên: Xem phân công và kết quả tổng hợp thuộc phạm vi giảng dạy. Không được mở kết quả của người khác chỉ vì cùng khoa.
+Giảng viên xem phân công và kết quả tổng hợp của phần mình dạy. Việc cùng thuộc một khoa không cho phép giảng viên mở kết quả của đồng nghiệp. Người được cấp thêm quyền Trưởng khoa sẽ vào giao diện theo dõi của khoa khi đăng nhập. Ở đó họ xem đợt khảo sát, thông tin giảng viên, sinh viên và kết quả trong khoa mình. Trưởng khoa không tạo, duyệt hay công bố đợt.
 
-Trưởng khoa: Xem các đợt khảo sát cấp khoa, tra cứu giảng viên, sinh viên và kết quả trong khoa được phân công. Không duyệt hoặc công bố đợt.
+Nhóm kiểm tra quyền ở máy chủ, kể cả khi người dùng tự sửa đường dẫn trên trình duyệt. Tài khoản bị khóa cũng phải mất quyền truy cập ở các yêu cầu tiếp theo dù phiên đăng nhập cũ còn trên máy.
 
-Website phục vụ đơn vị phụ trách khảo sát như phòng công tác sinh viên và quản lý đào tạo. Kế hoạch được duyệt bên ngoài trước khi Admin tạo đợt, website không thay thế bước phê duyệt này.
+## 4. Xác định môn và giảng viên trên phiếu
 
-Giảng viên được cấp quyền Trưởng khoa sẽ vào giao diện theo dõi khoa khi đăng nhập. Quyền này vẫn gắn với khoa đã phân công, không mở quyền quản trị toàn hệ thống.
+Phiếu khảo sát có phần câu hỏi chung của đợt và phần theo môn học. Mỗi phần theo môn ghi cả tên giảng viên thực dạy. Quy tắc nhóm đang dùng là một môn của một lớp trong học kỳ có một giảng viên được phân công. Một giảng viên vẫn có thể dạy nhiều lớp hoặc nhiều môn.
 
-Kiểm tra quyền được thực hiện ở máy chủ. Việc ẩn nút trên giao diện không được dùng thay cho kiểm tra tài khoản, vai trò và phạm vi dữ liệu.
+Ví dụ, hai lớp cùng học một môn nhưng do hai người khác nhau dạy. Sinh viên lớp thứ nhất chỉ thấy phần đánh giá của giảng viên lớp mình, sinh viên lớp thứ hai thấy người còn lại. Không lấy toàn bộ danh sách giảng viên của môn rồi đưa vào mọi phiếu. Trường hợp sinh viên học khác phân công chung của lớp sẽ được xử lý ở bước phân công học kỳ trong tuần sau.
 
-Tài khoản đã khóa không tiếp tục dùng các chức năng được bảo vệ dù trình duyệt còn phiên đăng nhập cũ.
+Câu hỏi của mẫu tập trung vào nội dung và cách tổ chức môn học như mục tiêu môn, tài liệu, thực hành, giải đáp thắc mắc và cách đánh giá kết quả học tập. Admin có thể chọn giới hạn cùng bước điểm cho câu hỏi thang điểm. Mẫu còn có câu một lựa chọn, nhiều lựa chọn và tự luận. Nhóm dùng phần xem trước để kiểm tra câu chữ và thứ tự hiển thị trước khi lưu.
 
-## 4. Hoàn thiện các thao tác quản trị
+## 5. Các trường hợp đã thử
 
-Danh sách người dùng quản lý chung sinh viên, giảng viên và Trưởng khoa. Có thể tìm theo tên, mã hoặc email, kết hợp bộ lọc vai trò, khoa, lớp và trạng thái.
+Nhóm đăng nhập lần lượt bằng các vai trò để kiểm tra trang được mở sau đăng nhập. Tài khoản giảng viên có quyền Trưởng khoa vào trang của khoa. Khi thay đường dẫn sang khoa khác, tài khoản này không mở được hồ sơ hay báo cáo ngoài phạm vi. Giảng viên thường cũng chỉ xem được kết quả của môn và người dạy được gán cho mình.
 
-Khi bấm tên, thông tin được mở trong cửa sổ giữa màn hình. Tab thông tin trình bày hồ sơ và dữ liệu nghiệp vụ, tab đánh giá dùng để tra cứu kết quả hoặc lịch sử hoàn thành theo quyền.
+Ở phần quản trị, nhóm thử sửa một mẫu đã dùng trong đợt khảo sát. Hệ thống lưu phiên bản mới và giữ bộ câu hỏi cũ cho đợt trước. Nhóm thử khóa tài khoản rồi thực hiện thêm yêu cầu từ phiên đã mở, đồng thời kiểm tra trang lịch sử của sinh viên. Trang lịch sử cho biết số phiếu đã gửi nhưng không gắn nội dung câu trả lời với tên người gửi.
 
-Admin được cập nhật dữ liệu nghiệp vụ, cấp quyền, khóa hoặc mở tài khoản. Họ tên, thông tin liên hệ và ảnh đại diện do người dùng tự cập nhật trong hồ sơ cá nhân.
+## 6. Kết quả và việc tuần tới
 
-Thao tác thêm, sửa hoặc xóa có phản hồi ngay trên giao diện. Các trường hợp không hợp lệ phải báo rõ lý do, không chỉ đóng cửa sổ hoặc bỏ qua thao tác.
+Đến cuối tuần 5, trang quản trị đã tách được các công việc chính và bốn vai trò đã có phạm vi truy cập cụ thể. Phần đánh giá môn học cũng đã có quy tắc chọn giảng viên theo lớp. Nhóm mới kiểm tra bằng dữ liệu thử nên còn phải chạy tiếp các trường hợp lớp học nhiều môn, sinh viên đổi nhóm học và phân công thay đổi giữa các học kỳ.
 
-Mẫu chưa sử dụng có thể sửa hoặc xóa. Với mẫu đã gắn đợt khảo sát, chỉnh sửa được lưu thành phiên bản mới để không làm đổi bộ câu hỏi của đợt cũ.
+Tuần 6, nhóm sẽ chuẩn bị dữ liệu cho nhiều khoa và hai học kỳ. Trọng tâm là phân công chung cho lớp hành chính, danh sách học riêng của một vài sinh viên và bước xem lại người nhận trước khi công bố đợt.
 
-Trang quản trị được chia thành các nhóm công việc thay vì đặt mọi biểu mẫu trên một màn hình. Khi cần tạo mẫu, tạo đợt hoặc quản lý người dùng, Admin mở đúng trang nghiệp vụ. Những số liệu ở đầu trang dùng để nhận biết nhanh đợt đang mở và đợt còn ở bản nháp.
-
-Trong danh sách người dùng, các bộ lọc được kết hợp với nhau. Chẳng hạn, chọn khoa Công nghệ thông tin và vai trò Giảng viên sẽ thu hẹp danh sách trước khi tìm theo tên. Bộ lọc lớp được dùng cho sinh viên, tránh nhầm lớp hành chính với môn giảng dạy của giảng viên.
-
-Cửa sổ thông tin có nút đóng và vùng cuộn riêng nên không cần rời danh sách đang xem. Với giảng viên, tab đánh giá trình bày kết quả theo dữ liệu được phép truy cập. Với sinh viên, tab này thể hiện số lượng và trạng thái các phiếu đã gửi, không mở nội dung trả lời kèm tên người gửi.
-
-Nhóm tách thông tin cá nhân khỏi thông tin quản lý. Người dùng tự thay ảnh đại diện và thông tin liên hệ trong hồ sơ. Admin xử lý mã nghiệp vụ, khoa, lớp, quyền và tình trạng tài khoản. Cách chia này tránh việc sửa nhầm thông tin do chính người dùng cung cấp.
-
-Khi xóa dữ liệu, hệ thống kiểm tra các liên kết đang sử dụng. Đối tượng đã có ràng buộc nghiệp vụ không bị xóa tùy tiện làm mất lịch sử. Trường hợp chỉ cần ngừng cho phép đăng nhập thì dùng chức năng khóa tài khoản thay vì xóa người dùng.
-
-Thông báo thao tác xuất hiện ở góc dưới bên phải sau khi thêm, sửa hoặc xóa. Nếu có nhiều thông báo liên tiếp, các thông báo được xếp chồng và tự đóng sau khoảng năm giây. Thông báo lỗi vẫn nêu nội dung cần sửa để người thao tác biết phải kiểm tra trường nào.
-
-## 5. Làm rõ nội dung đánh giá môn học và giảng viên
-
-Phiếu gồm phần chung của đợt và các phần theo môn. Mỗi phần giảng dạy ghi rõ tên môn cùng giảng viên mà sinh viên thực sự học.
-
-Trong một học kỳ, mỗi môn của một lớp chỉ phân công một giảng viên thực dạy. Một giảng viên có thể dạy nhiều lớp hoặc nhiều môn, nhưng không vì vậy mà sinh viên phải đánh giá toàn bộ các lớp đó.
-
-Các câu hỏi tập trung vào mục tiêu môn học, cách trình bày bài, tài liệu, hoạt động thực hành, giải đáp thắc mắc và tiêu chí đánh giá. Câu tự luận dùng để góp ý cụ thể, không yêu cầu sinh viên ghi tên hoặc mã số.
-
-Trạng thái đã hoàn thành được theo dõi riêng. Không ghép tên sinh viên với nội dung bài gửi khi Admin hoặc Trưởng khoa tra cứu.
-
-Đối với câu hỏi thang điểm, Admin chọn giới hạn và bước điểm phù hợp khi tạo mẫu. Câu hỏi một lựa chọn, nhiều lựa chọn và tự luận được thiết lập riêng. Trước khi lưu, có thể xem trước phiếu để kiểm tra cách trình bày và sửa câu chữ chưa rõ.
-
-Nội dung đánh giá người dạy được gắn với đúng cặp môn và giảng viên của sinh viên. Ví dụ, hai lớp cùng học một môn nhưng khác người dạy thì mỗi sinh viên chỉ nhận phần của người dạy lớp mình. Không lấy danh sách toàn bộ giảng viên của môn để giao cho tất cả sinh viên.
-
-## 6. Kiểm tra các tình huống chính
-
-Đăng nhập theo vai trò: Chuyển đến trang làm việc tương ứng. Giảng viên có quyền Trưởng khoa được đưa đến trang của khoa.
-
-Truy cập ngoài khoa: Trưởng khoa không mở được hồ sơ hoặc báo cáo của khoa khác bằng cách thay đường dẫn.
-
-Xem kết quả giảng viên: Chỉ lấy phần môn và người dạy nằm trong phạm vi được phép xem. Không mở kết quả chỉ dựa vào tên khoa.
-
-Sửa mẫu đã sử dụng: Tạo phiên bản mới, giữ nguyên câu hỏi và thang điểm mà đợt cũ đã dùng.
-
-Khóa tài khoản: Các yêu cầu tiếp theo phải kiểm tra trạng thái hiện tại của tài khoản, không chỉ tin thông tin phiên cũ.
-
-Xem lịch sử sinh viên: Hiển thị số phiếu và trạng thái hoàn thành, không hiển thị bài trả lời gắn với danh tính.
-
-## 7. Kết quả và phần cần tiếp tục xử lý
-
-Đã rõ trách nhiệm của bốn vai trò và nơi thực hiện từng nhóm công việc. Phần tổ chức khảo sát thuộc Admin, Trưởng khoa tập trung vào theo dõi và xem kết quả.
-
-Phần phân công cần kiểm tra tiếp khi một lớp có nhiều môn và khi một số sinh viên học khác lớp. Đây là nội dung trọng tâm của tuần 6.
-
-Các màn hình và kiểm tra đã có được đối chiếu trên dữ liệu thử. Chưa dùng kết quả này để kết luận hệ thống đáp ứng quy mô vận hành toàn trường.
-
-## 8. Kế hoạch tuần 6
-
-Chuẩn bị dữ liệu nhiều khoa, hai học kỳ và các lớp thuộc ba hệ học. Kiểm tra thứ tự chọn học kỳ, khoa và lớp khi giao khảo sát.
-
-Rà phân công chung, điều chỉnh môn riêng cho sinh viên và kiểm tra việc giữ nguyên phiếu sau khi đã công bố.
-
-## 9. Giao diện minh họa
+## 7. Hình ảnh minh họa
 
 ![Hình 1](anh_tuan5_6_7/tuan5_01_quan_tri.png)
 
-*Hình 1. Trang quản trị với các nhóm công việc và danh sách đợt khảo sát*
+*Hình 1. Trang quản trị và danh sách đợt khảo sát*
 
 ![Hình 2](anh_tuan5_6_7/tuan5_02_nguoi_dung.png)
 
-*Hình 2. Danh sách người dùng và bộ lọc vai trò khoa lớp*
-
-## Giao diện minh họa tiếp theo
+*Hình 2. Danh sách người dùng cùng bộ lọc*
 
 ![Hình 3](anh_tuan5_6_7/tuan5_03_ho_so.png)
 
-*Hình 3. Cửa sổ thông tin giảng viên và tab đánh giá*
+*Hình 3. Cửa sổ thông tin giảng viên*
 
 ![Hình 4](anh_tuan5_6_7/tuan5_04_quyen.png)
 
-*Hình 4. Thiết lập giảng viên và quyền Trưởng khoa theo khoa*
-
-## Giao diện minh họa tiếp theo
+*Hình 4. Thiết lập quyền Trưởng khoa cho giảng viên*
 
 ![Hình 5](anh_tuan5_6_7/tuan5_05_doi_tuong.png)
 
-*Hình 5. Phiếu sinh viên với phần đánh giá môn học và giảng viên thực dạy*
+*Hình 5. Phần đánh giá môn học và giảng viên trên phiếu*
 
 ![Hình 6](anh_tuan5_6_7/tuan5_06_truong_khoa.png)
 
-*Hình 6. Trang theo dõi kết quả khảo sát của Trưởng khoa*
+*Hình 6. Trang xem kết quả của Trưởng khoa*

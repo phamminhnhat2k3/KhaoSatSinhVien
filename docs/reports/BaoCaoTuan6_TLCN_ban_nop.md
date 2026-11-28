@@ -1,6 +1,6 @@
 # BÁO CÁO CÔNG VIỆC TUẦN 6
 
-**HOÀN THIỆN DỮ LIỆU HỌC VỤ VÀ PHÂN CÔNG KHẢO SÁT**
+Dữ liệu học vụ và phân công khảo sát theo học kỳ
 
 Đề tài: Xây dựng website quản lý khảo sát và phản hồi của sinh viên về môn học
 
@@ -10,140 +10,80 @@ Giảng viên hướng dẫn: Ths. Đoàn Thanh Phong
 
 Thời gian báo cáo: 11/11/2026
 
-## 1. Mục tiêu tuần 6
+## 1. Công việc đặt ra trong tuần
 
-Từ quy tắc phân quyền và đánh giá người dạy ở tuần 5, nhóm chuyển sang kiểm tra dữ liệu học vụ và cách giao phiếu. Mục tiêu là mỗi sinh viên nhận đúng môn, đúng giảng viên trong học kỳ, đồng thời giảm thao tác nhập lại cho các sinh viên học cùng lớp.
+Sau khi thống nhất cách chọn giảng viên cần đánh giá, nhóm chuyển sang phần dữ liệu dùng để giao phiếu. Vấn đề gặp phải là một lớp hành chính học nhiều môn trong cùng học kỳ, trong khi một số ít sinh viên có thể học ở nhóm khác. Nếu nhập lại danh sách môn cho từng sinh viên thì Admin mất nhiều thời gian và dễ gán sai người dạy. Tuần này nhóm làm phân công chung cho lớp và cách xử lý trường hợp học khác.
 
-Kiểm tra phân công chung theo lớp và danh sách môn riêng của sinh viên.
+## 2. Bộ dữ liệu dùng để kiểm tra
 
-Giao đúng người, môn và giảng viên. Giữ nguyên phiếu đã công bố khi đổi phân công.
+Nhóm chuẩn bị dữ liệu của 5 khoa: Công nghệ thông tin, Cơ khí, Điện Điện tử, Kinh tế và Ngoại ngữ. Dữ liệu trải trên 2 học kỳ. Mỗi khoa có 3 lớp hành chính, mỗi lớp 5 sinh viên. Tổng cộng bộ dữ liệu có 15 lớp và 75 sinh viên thuộc hệ Chính quy, Vừa học vừa làm và Đào tạo từ xa.
 
-## 2. Dữ liệu thử nghiệm phục vụ kiểm tra
+Phần giảng dạy có 20 giảng viên, trong đó 5 người được cấp quyền Trưởng khoa. Mỗi lớp học 4 môn trong một học kỳ. Ngoài các phân công thông thường, nhóm tạo thêm trường hợp sinh viên chuyển sang một nhóm lớp học phần khác để xem phiếu có đổi đúng giảng viên hay không. Các mã tài khoản có phần nhận biết khoa và vai trò để tiện đăng nhập thử.
 
-Khoa và học kỳ: 5 khoa, gồm Công nghệ thông tin, Cơ khí, Điện Điện tử, Kinh tế và Ngoại ngữ. Dữ liệu được bố trí cho 2 học kỳ.
+## 3. Lớp hành chính, môn học và lớp học phần
 
-Lớp và sinh viên: Mỗi khoa có 3 lớp hành chính, mỗi lớp 5 sinh viên. Tổng cộng 15 lớp và 75 sinh viên thuộc ba hệ học.
+Lớp hành chính là nơi quản lý danh sách sinh viên của một khoa. Hệ học được lưu cùng lớp và thể hiện trong mã lớp, ví dụ ký hiệu CQ cho Chính quy. Khi xem một sinh viên, Admin biết người đó thuộc lớp nào mà không phải suy ra từ lớp học phần.
 
-Giảng viên và môn học: 20 giảng viên, trong đó 5 người có quyền Trưởng khoa. Mỗi lớp học 4 môn trong từng học kỳ.
+Môn học có mã, tên và khoa quản lý. Lớp học phần là nhóm học một môn trong một học kỳ, có hệ đào tạo, sĩ số và giảng viên thực dạy. Vì vậy mã môn và mã lớp học phần được tách riêng: cùng môn có thể mở nhiều nhóm, nhưng mỗi nhóm chỉ trỏ về một môn. Một lớp hành chính học nhiều môn nên trong học kỳ nó được nối với nhiều lớp học phần.
 
-Trường hợp riêng: Có sinh viên học một nhóm lớp học phần khác phân công chung để kiểm tra đúng môn và đúng người dạy.
+Nhóm lưu danh sách các lớp học phần này thành phân công chung của lớp hành chính. Sinh viên trong lớp dùng phân công chung khi chưa có thiết lập học riêng. Lớp học phần vẫn dùng để chứa sinh viên và ghi nhận đúng nhóm học, kể cả khi phần lớn sinh viên học theo lớp hành chính.
 
-## 3. Phân biệt dữ liệu lớp và phân công học kỳ
+## 4. Phân công chung cho một lớp
 
-Lớp hành chính quản lý sinh viên theo khoa. Hệ học của lớp được ghi rõ là Chính quy, Vừa học vừa làm hoặc Đào tạo từ xa, đồng thời có ký hiệu nhận biết trong mã hoặc tên lớp.
+Trên trang phân công, Admin chọn học kỳ rồi tới khoa và lớp hành chính. Khi đổi học kỳ hoặc khoa, lựa chọn lớp cũ được xóa để tránh lưu một lớp thuộc bộ lọc trước. Danh sách bên dưới được gom theo môn. Mỗi môn cho chọn một lớp học phần có giảng viên thực dạy, thay cho hàng dài ô đánh dấu mà trước đó có thể chọn nhiều nhóm của cùng môn.
 
-Môn học có mã, tên và khoa quản lý. Lớp học phần là nhóm học một môn trong một học kỳ, có hệ đào tạo, sĩ số và giảng viên thực dạy.
+Trước khi ghi dữ liệu, máy chủ kiểm tra học kỳ, khoa, hệ học và trạng thái của giảng viên. Nếu một lựa chọn sai, Admin được báo để sửa cả danh sách. Hệ thống không lưu nửa chừng rồi để một số môn của lớp bị thiếu. Một giảng viên có thể phụ trách nhiều lớp. Chẳng hạn, cùng môn Lập trình Web ở hai lớp dùng chung một người dạy, còn lớp thứ ba có người dạy khác.
 
-Lớp hành chính không thay cho lớp học phần. Một lớp hành chính có nhiều môn trong học kỳ, còn mỗi lớp học phần chỉ tương ứng một môn.
+Sinh viên mới thêm vào lớp sẽ dùng phân công chung trong học kỳ, trừ khi họ đã có danh sách riêng. Việc thêm sinh viên sau khi công bố một đợt khảo sát không tự đưa người đó vào đợt cũ. Người nhận của đợt đã được chốt ở bước công bố.
 
-Phân công chung nối lớp hành chính với các lớp học phần của học kỳ. Sinh viên trong lớp sử dụng danh sách này nếu chưa có thiết lập học riêng.
+## 5. Trường hợp sinh viên học ở nhóm khác
 
-## 4. Thao tác phân công chung cho lớp
+Với sinh viên học khác lớp ở một môn, Admin mở phân công của đúng sinh viên và đúng học kỳ. Danh sách riêng thay toàn bộ danh sách chung của người đó trong học kỳ. Chỗ này từng dễ bị hiểu nhầm là chỉ cần nhập môn học khác, vì vậy giao diện và phần kiểm tra đều yêu cầu giữ cả những môn sinh viên vẫn học cùng lớp.
 
-Admin chọn học kỳ trước, sau đó chọn khoa và lớp hành chính. Danh sách môn và giảng viên được giới hạn theo dữ liệu phù hợp với lựa chọn hiện tại.
+Ví dụ lớp học A, B, C và D. Một sinh viên chỉ đổi nhóm học của môn D thì danh sách riêng vẫn có bốn môn. Ba môn đầu giữ nguyên, môn D trỏ tới lớp học phần và giảng viên mới. Các sinh viên khác trong lớp tiếp tục dùng phân công chung. Máy chủ chặn việc chọn hai lớp học phần của cùng môn cho một sinh viên trong một học kỳ, đồng thời kiểm tra khoa và hệ đào tạo của nhóm được chọn.
 
-Với mỗi môn, Admin chọn một lớp học phần và một giảng viên thực dạy đã được phân công cho lớp học phần đó. Không chọn đồng thời nhiều nhóm của cùng môn cho một lớp trong học kỳ.
+## 6. Tạo đợt và chọn người nhận
 
-Trước khi lưu, hệ thống kiểm tra học kỳ, khoa, hệ học và tình trạng giảng viên. Phân công không hợp lệ được báo lỗi thay vì ghi nhận một phần.
+Đợt khảo sát cấp khoa được tạo theo thứ tự học kỳ, khoa rồi lớp hành chính. Admin chọn mẫu câu hỏi chung, mẫu đánh giá giảng dạy nếu cần, sau đó đặt thời gian nhận phản hồi. Danh sách sinh viên lấy từ các lớp đã chọn. Phần môn của từng người lấy từ phân công chung hoặc danh sách riêng có hiệu lực trong học kỳ đó.
 
-Một giảng viên có thể dạy nhiều lớp hành chính. Ví dụ, cùng môn Lập trình Web ở hai lớp có thể do cùng một giảng viên phụ trách, còn lớp thứ ba do giảng viên khác dạy.
+Biểu mẫu có đường dẫn mở nhanh trang tạo mẫu. Nếu chưa có câu hỏi phù hợp, Admin tạo mẫu rồi quay lại đợt đang chuẩn bị. Mẫu và đợt là hai dữ liệu riêng, nên một mẫu có thể được dùng lại. Đợt ở trạng thái nháp chưa hiện trên trang sinh viên. Admin xem lại lớp, số người nhận, môn và người dạy trước khi công bố. Nếu thiếu giảng viên hoặc có phân công không hợp lệ, phải sửa dữ liệu rồi mới giao phiếu.
 
-Sinh viên mới được thêm vào lớp sử dụng phân công chung, trừ trường hợp đã thiết lập danh sách riêng. Việc này không tự bổ sung phiếu vào đợt khảo sát đã công bố.
+Sau công bố, người nhận cùng môn và giảng viên trên phiếu được giữ theo dữ liệu lúc đó. Chỉnh phân công học kỳ về sau chỉ ảnh hưởng các đợt tạo sau. Với khảo sát toàn trường, phiếu chỉ có nội dung chung như phòng học, thư viện hoặc chất lượng phục vụ. Nó không thêm phần giảng viên từ phân công môn học của sinh viên.
 
-Giao diện phân công gom các lựa chọn theo từng môn. Admin nhìn thấy tên môn trước, sau đó chọn nhóm học và giảng viên trong cùng dòng. Những nhóm cùng một môn không còn được trình bày như các ô có thể chọn đồng thời, vì dễ gây hiểu nhầm một lớp học nhiều giảng viên cho cùng môn.
+## 7. Các trường hợp đã đối chiếu
 
-Khi đổi học kỳ hoặc khoa, lựa chọn lớp trước đó được đặt lại. Người thao tác phải chọn lớp phù hợp với dữ liệu mới. Quy tắc này tránh việc giao nhầm môn do giao diện giữ lại một mã lớp từ lần chọn trước.
+Nhóm thử một sinh viên học hoàn toàn theo lớp. Phiếu của người này lấy bốn môn đúng học kỳ, không lẫn môn của học kỳ còn lại. Với sinh viên đổi nhóm của một môn, phiếu lấy giảng viên thay thế ở môn đó, còn ba môn kia giữ như lớp. Những người cùng lớp không bị thay đổi theo.
 
-Việc lưu phân công được kiểm tra cho toàn bộ danh sách đã chọn. Nếu có một môn không phù hợp với học kỳ hoặc hệ học, hệ thống báo lỗi để sửa lại danh sách. Không coi phần lưu được là đã hoàn thành trong khi những môn còn lại bị bỏ sót.
+Nhóm cũng thử chọn trùng hai nhóm của một môn, chọn nhóm sai khoa hoặc hệ học, dùng giảng viên không còn hoạt động và sửa phân công sau công bố. Các lựa chọn sai bị từ chối. Phiếu cũ không đổi khi phân công được sửa. Trường hợp thêm sinh viên vào lớp sau khi đợt đã công bố được kiểm tra riêng: sinh viên có thể dùng phân công chung của lớp ở học kỳ, nhưng không xuất hiện trong danh sách người nhận của đợt cũ. Ở đợt toàn trường, phiếu chỉ có câu hỏi chung.
 
-## 5. Xử lý sinh viên học khác phân công chung
+## 8. Kết quả và kế hoạch tiếp theo
 
-Trường hợp học khác được xử lý theo từng sinh viên và từng học kỳ. Admin chọn danh sách môn riêng cho học kỳ đó, không sửa phân công của cả lớp chỉ để xử lý một người.
+Phân công chung đã giảm việc nhập lặp cho từng sinh viên. Trường hợp học riêng cũng có chỗ xử lý mà không phải sửa dữ liệu của cả lớp. Nhóm còn cần kiểm tra sâu hơn khi chuyển lớp, đổi hệ học hoặc bỏ một phân công giữa học kỳ. Với các tình huống này, phiếu đã công bố vẫn phải giữ dữ liệu cũ.
 
-Danh sách riêng thay cho phân công chung của sinh viên trong học kỳ đã chọn. Cần giữ đủ những môn vẫn học cùng lớp, không hiểu danh sách riêng chỉ là phần môn bổ sung.
+Tuần 7 tập trung vào trang sinh viên: tìm phiếu cần làm, điền câu bắt buộc, lưu nháp và gửi bài một lần. Tuần 8 dành cho kết quả tổng hợp, thông báo và hồ sơ. Các tuần tiếp theo chạy lại luồng với nhiều khoa, chuẩn bị demo, sửa lỗi và hoàn thiện tài liệu.
 
-Ví dụ, lớp học các môn A, B, C, D. Một sinh viên vẫn học A, B, C nhưng học môn D ở nhóm có giảng viên khác thì danh sách riêng phải có đủ bốn môn, trong đó thay nhóm của môn D.
-
-Không cho một sinh viên đăng ký hai lớp học phần của cùng môn trong một học kỳ. Các lựa chọn sai khoa hoặc sai hệ học cũng bị chặn tại máy chủ.
-
-## 6. Giao khảo sát theo học kỳ và lớp
-
-Đợt cấp khoa được thiết lập tuần tự theo học kỳ, khoa rồi lớp hành chính. Sau đó chọn mẫu chung, mẫu đánh giá giảng dạy nếu có, cùng thời gian nhận phản hồi.
-
-Người nhận được lấy từ các lớp hành chính đã chọn. Phần môn của mỗi sinh viên dựa trên phân công chung hoặc danh sách riêng có hiệu lực trong học kỳ.
-
-Trước khi công bố, Admin xem lại số lượng sinh viên và dữ liệu liên quan. Khi thiếu người dạy hoặc phân công chưa hợp lệ, hệ thống yêu cầu kiểm tra lại trước khi giao phiếu.
-
-Khảo sát toàn trường dùng nội dung chung về trải nghiệm học tập, điều kiện học tập hoặc chất lượng phục vụ. Phạm vi này không kèm phần đánh giá riêng từng môn và giảng viên.
-
-Khi công bố thành công, danh sách người nhận, môn và giảng viên được chốt cho đợt. Việc đổi người dạy sau đó không làm thay đổi đối tượng trong phiếu cũ.
-
-Biểu mẫu tạo đợt có lối mở nhanh trang tạo mẫu khảo sát. Khi chưa có bộ câu hỏi phù hợp, Admin có thể chuẩn bị mẫu trước rồi quay lại việc tạo đợt. Mẫu câu hỏi và đợt khảo sát vẫn là hai dữ liệu riêng, cùng một mẫu có thể được sử dụng cho các đợt khác nhau.
-
-Ngày bắt đầu và ngày kết thúc được nhập theo đợt. Trạng thái bản nháp chưa làm phát sinh phiếu ở trang sinh viên. Chỉ sau bước xem lại và công bố, hệ thống mới chốt người nhận và đưa phiếu vào danh sách tương ứng với thời gian mở.
-
-Phần xem lại giúp kiểm tra các lớp đã chọn, số sinh viên và thông tin phân công. Đây là bước cần thiết vì tên đợt đúng chưa có nghĩa danh sách được giao đã đúng. Nếu phát hiện thiếu môn hoặc sai người dạy, Admin quay lại sửa dữ liệu trước khi công bố.
-
-Bộ dữ liệu mẫu được bố trí để kiểm tra cùng môn ở nhiều lớp và cùng giảng viên dạy nhiều lớp. Các tài khoản mẫu dùng mã dễ phân biệt theo khoa và vai trò. Số liệu 75 sinh viên là số lượng của bộ dữ liệu ban đầu, không dùng để thay thế số đếm thực tế khi bổ sung tài khoản thử mới.
-
-Với sinh viên học khác lớp, nhóm kiểm tra cả người có điều chỉnh riêng và người vẫn học theo lớp. Mục tiêu là thay đổi của một sinh viên không kéo theo thay đổi danh sách của cả lớp, đồng thời những môn không thay đổi vẫn được giữ đủ trong phiếu.
-
-## 7. Kiểm tra tính đúng đắn của danh sách được giao
-
-Học theo lớp: Sinh viên nhận các môn trong phân công chung của đúng học kỳ, không lấy môn ở học kỳ khác.
-
-Học khác một môn: Sinh viên có danh sách riêng nhận đúng nhóm và giảng viên thay thế, những người còn lại giữ phân công chung.
-
-Chọn trùng môn: Máy chủ chặn hai lớp học phần của cùng môn cho một sinh viên hoặc một phân công chung trong học kỳ.
-
-Sai khoa hoặc hệ học: Không lưu lựa chọn không phù hợp. Giảng viên được phân công phải hoạt động và thuộc khoa tương ứng.
-
-Đổi phân công sau công bố: Phiếu đã giao giữ môn và giảng viên cũ. Thay đổi chỉ được sử dụng khi xác định đối tượng cho đợt tạo sau.
-
-Thêm sinh viên sau công bố: Sinh viên dùng phân công chung của lớp nhưng không được tự thêm vào danh sách người nhận đã chốt của đợt cũ.
-
-Khảo sát toàn trường: Chỉ xuất hiện các câu hỏi chung, không đưa phần môn hoặc giảng viên vào phiếu.
-
-## 8. Kết quả đạt được và phần còn cần kiểm tra
-
-Luồng phân công đã tách được trường hợp học chung và học riêng. Admin không cần nhập cùng một danh sách môn cho từng sinh viên trong lớp.
-
-Cần tiếp tục kiểm tra khi chuyển lớp, đổi hệ học, bỏ phân công hoặc cập nhật dữ liệu trong học kỳ đang diễn ra. Không tự chuyển phiếu đã công bố sang phân công mới.
-
-## 9. Kế hoạch tuần 7 và các tuần tiếp theo
-
-Tuần 7 rà trải nghiệm sinh viên, lưu nháp, câu bắt buộc, gửi một lần và xử lý các trạng thái chờ mở, đang mở, hết hạn.
-
-Tuần 8 kiểm tra sâu báo cáo tổng hợp, ngưỡng ẩn danh, CSV, hồ sơ và thông báo. Tuần 9 chạy lại luồng tích hợp với nhiều khoa, lớp và trường hợp học riêng.
-
-Tuần 10 chuẩn bị bản demo và tài liệu. Tuần 11, 12 dành cho sửa lỗi, nghiệm thu lại và hoàn thiện phần trình bày.
-
-## 10. Giao diện minh họa
+## 9. Hình ảnh minh họa
 
 ![Hình 1](anh_tuan5_6_7/tuan6_01_hoc_vu.png)
 
-*Hình 1. Danh mục học kỳ khoa và lớp hành chính theo hệ học*
+*Hình 1. Dữ liệu khoa, học kỳ và lớp hành chính*
 
 ![Hình 2](anh_tuan5_6_7/tuan6_02_lop_hoc_phan.png)
 
-*Hình 2. Lớp học phần và giảng viên được phân công thực dạy*
-
-## Giao diện minh họa tiếp theo
+*Hình 2. Lớp học phần và giảng viên thực dạy*
 
 ![Hình 3](anh_tuan5_6_7/tuan6_03_phan_cong.png)
 
-*Hình 3. Phân công bốn môn học cho một lớp hành chính trong học kỳ*
+*Hình 3. Phân công môn cho lớp hành chính*
 
 ![Hình 4](anh_tuan5_6_7/tuan6_04_hoc_rieng.png)
 
-*Hình 4. Thiết lập danh sách môn riêng cho sinh viên học khác phân công chung*
-
-## Giao diện minh họa tiếp theo
+*Hình 4. Danh sách môn riêng của một sinh viên*
 
 ![Hình 5](anh_tuan5_6_7/tuan6_05_tao_dot.png)
 
-*Hình 5. Tạo đợt khảo sát theo thứ tự học kỳ khoa và lớp hành chính*
+*Hình 5. Tạo đợt theo học kỳ, khoa và lớp*
 
 ![Hình 6](anh_tuan5_6_7/tuan6_06_xem_truoc.png)
 
-*Hình 6. Kiểm tra đối tượng nhận phiếu trước khi công bố khảo sát*
+*Hình 6. Xem lại người nhận trước khi công bố*
