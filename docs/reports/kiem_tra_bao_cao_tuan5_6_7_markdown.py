@@ -18,13 +18,16 @@ class MarkdownReportsTest(unittest.TestCase):
                 markdown = (ROOT / f"{stem}.md").read_text(encoding="utf-8")
                 for paragraph in source.paragraphs:
                     if paragraph.text.strip():
-                        self.assertIn(paragraph.text.strip(), markdown)
-                for table in source.tables:
-                    for row in table.rows:
+                        text = paragraph.text.strip().removeprefix("- ")
+                        self.assertTrue(text in markdown, text[:80])
+                for table_index, table in enumerate(source.tables):
+                    for row in (table.rows if table_index == 0 else table.rows[1:]):
                         for cell in row.cells:
                             for line in cell.text.splitlines():
                                 if line.strip():
-                                    self.assertIn(line.strip(), markdown)
+                                    self.assertTrue(line.strip() in markdown, line[:80])
+                self.assertNotRegex(markdown, r"(?m)^\| ")
+                self.assertNotRegex(markdown, r"(?m)^- ")
                 images = re.findall(r"!\[[^]]*\]\(([^)]+)\)", markdown)
                 self.assertEqual(len(images), 6)
                 for image in images:
