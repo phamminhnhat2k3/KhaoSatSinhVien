@@ -15,3 +15,11 @@ Trong từng lớp có sinh viên cư trú trong TP.HCM, ngoài TP.HCM, dân t�
 Hồ sơ người dùng đã cung cấp thông tin thật được giữ nguyên. Những thông tin chưa được cung cấp như quê quán không được tự suy đoán từ nơi sinh.
 
 Chức năng giao khảo sát hiện chọn theo học kỳ, khoa, lớp và môn học. Điều kiện giao theo dân tộc hoặc địa bàn chưa được triển khai. Khi bổ sung cần lựa chọn rõ lọc theo quê quán hay nơi cư trú, xem trước danh sách nhận phiếu và lưu điều kiện tại thời điểm công bố.
+
+## Danh mục địa chỉ trong biểu mẫu hồ sơ
+
+Biểu mẫu dùng Province Open API v2, địa giới hai cấp sau tháng 7/2025: https://provinces.open-api.vn/ và tài liệu https://provinces.open-api.vn/api/v2/redoc . Đây là API cộng đồng, không phải cổng API chính thức của cơ quan nhà nước.
+
+Snapshot tải ngày 01/12/2026 từ `https://provinces.open-api.vn/api/v2/?depth=2` gồm 34 tỉnh/thành và 3.321 phường/xã, lưu tại `src/data/vietnam-divisions.json`. Máy chủ lấy danh mục cập nhật, cache 24 giờ, dùng snapshot khi không kết nối được. Chỉ mã địa bàn được gửi đến API, không gửi địa chỉ cá nhân.
+
+Quê quán và nơi cư trú dùng bộ chọn riêng. Nơi sinh, nơi đăng ký khai sinh có thể dùng địa danh lịch sử theo giấy tờ gốc. Phường/xã cư trú được kiểm tra lại với tỉnh trên máy chủ. Hệ thống lưu tên và mã địa bàn của nơi cư trú sau khi người dùng lưu hồ sơ. Số nhà, đường, tổ/thôn nằm ở trường địa chỉ chi tiết, phần hiển thị đầy đủ được ghép từ các trường riêng.

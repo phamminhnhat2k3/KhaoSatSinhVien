@@ -1,3 +1,4 @@
+import {fullAddress} from "@/modules/profile/address";
 import { personalFields,studentFields,lecturerFields,readProfileDetails,displayProfileValue } from "@/modules/profile/details";
 import { educationSystem } from "@/modules/academic/education";
 import { auth } from "@/auth";
@@ -20,7 +21,7 @@ export async function GET(request: Request) {
     if (u.student && access.admin) links.push({ label: "Quản lý học vụ", href: `/admin/students/${u.student.id}` });
     name=u.name; fields=[["Email",u.email],["Điện thoại",u.phone || "Chưa cập nhật"],["Trạng thái",u.active ? "Đang hoạt động" : "Đã khóa"],["Khoa",u.lecturer?.faculty?.name ?? u.student?.academicClass?.faculty.name ?? "Chưa phân khoa"],["Mã nghiệp vụ",u.student?.studentCode ?? u.lecturer?.lecturerCode ?? "Quản trị viên"],["Lớp hành chính",u.student?.academicClass?.name ?? "Không áp dụng"],["Hệ học",u.student?.academicClass ? educationSystem(u.student.academicClass.educationSystem).name : "Không áp dụng"],["Môn giảng dạy",u.lecturer?.courses.map(c=>c.name).join(", ") || "Không áp dụng"],["Giới thiệu",u.bio || "Chưa có giới thiệu"]];
     const details=readProfileDetails(u.profileDetails);
-    fields.push(...[...personalFields.filter(f=>access.admin||!["identityNumber","address","birthRegistrationPlace"].includes(f.key)),...(u.student?studentFields:[]),...(u.lecturer?lecturerFields:[])].map(f=>[f.label,displayProfileValue(f.key,details[f.key])] as [string,string]));
+    fields.push(...[...personalFields.filter(f=>access.admin||!["identityNumber","address","birthRegistrationPlace"].includes(f.key)),...(u.student?studentFields:[]),...(u.lecturer?lecturerFields:[])].map(f=>[f.label,displayProfileValue(f.key,f.key==="address"?fullAddress(details):details[f.key])] as [string,string]));
   } else if (type === "faculty") {
     const f=await db.faculty.findUnique({ where:{id}, include:{ _count:{select:{classes:true,lecturers:true,courses:true,campaigns:true}} } });
     if(!f) return Response.json({}, {status:404});
@@ -34,4 +35,5 @@ export async function GET(request: Request) {
   } else return Response.json({}, {status:400});
   return Response.json({name,fields,account,links},{headers:{"Cache-Control":"private, no-store"}});
 }
+
 
