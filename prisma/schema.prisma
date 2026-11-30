@@ -67,6 +67,7 @@ model User {
   resultNotes ResultNote[]
   id           String @id @default(cuid())
   email        String @unique
+  profileDetails Json @default("{}")
   passwordHash String
   name         String
   active       Boolean @default(true)
@@ -383,3 +384,4 @@ model ResultNote {
   @@index([campaignId, status])
   @@index([authorId, status])
 }
+

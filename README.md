@@ -233,4 +233,7 @@ npm run db:dataset -- --apply
 
 Lệnh apply thay toàn bộ dữ liệu nghiệp vụ và tài khoản ngoài Admin. Trước khi thay, lệnh xuất database vào `.data/backups/`, khôi phục thử và đối chiếu số dòng. Giao dịch tạo mới giữ nguyên thông tin và mật khẩu Admin. Chỉ cho phép kết nối MySQL local. Bộ mới có 5 mẫu và 12 đợt nháp, không công bố và không điền sẵn phản hồi. Danh sách đăng nhập và phân công được ghi vào `TAI_KHOAN_MAU.md`. Mật khẩu tài khoản mẫu là `vitrung65`, không áp dụng cho Admin.
 
-Các hồ sơ ngoài thông tin học tập được người dùng cung cấp là mô phỏng. Bộ dữ liệu không chứa CCCD, địa chỉ nhà, số điện thoại hay tôn giáo.
+Các hồ sơ ngoài thông tin học tập được người dùng cung cấp là mô phỏng. Danh sách tài khoản công khai không chứa thông tin định danh riêng. Hồ sơ cá nhân đầy đủ được lưu trong database, thông tin thật do người dùng cung cấp được nạp từ tệp local `.data/private-profile-overrides.json` đã loại khỏi Git.
+
+Hồ sơ gồm thông tin cá nhân, liên lạc, khóa học của sinh viên và công tác của giảng viên. Người dùng tự sửa thông tin cá nhân tại `/profile`; học vụ và phân quyền vẫn lấy từ dữ liệu quản lý. Sau khi chạy migration, có thể khởi tạo lại hồ sơ mẫu bằng `node --env-file=.env --import tsx prisma/update-profiles.ts`. Lệnh này sao lưu trước khi cập nhật và ghi đè thông tin cá nhân của 300 tài khoản mẫu theo nguồn dữ liệu, vì vậy chỉ dùng khi cần khởi tạo hoặc nạp lại bộ mẫu. Không sử dụng để đồng bộ hồ sơ người dùng thật.
+

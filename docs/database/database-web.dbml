@@ -58,6 +58,7 @@ Table AcademicClass {
 }
 
 Table User {
+  profileDetails "json" [not null]
   id "varchar(191)" [not null]
   email "varchar(191)" [not null]
   passwordHash "varchar(191)" [not null]

@@ -376,3 +376,14 @@
   .shell .main .actions { gap:8px; }
   .shell .main .actions>.button { min-height:40px; }
 }
+.full-profile-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:16px; margin-top:20px; align-items:start; }
+.full-profile-section { padding:0!important; overflow:hidden; }
+.full-profile-section h2 { padding:16px 20px; margin:0; border-bottom:1px solid var(--line); }
+.full-profile-section dl { margin:0; }
+.full-profile-section dl>div { display:grid; grid-template-columns:minmax(110px,1fr) minmax(0,1.5fr); gap:14px; padding:12px 20px; border-bottom:1px solid #edf0f3; font-size:.85rem; }
+.full-profile-section dl>div:last-child { border-bottom:0; }
+.full-profile-section dt { color:#526579; }
+.full-profile-section dd { margin:0; overflow-wrap:anywhere; }
+.profile-personal-fields { border:0; padding:0; margin:0; min-width:0; }
+.profile-personal-fields legend { font-weight:650; margin:10px 0; }
+@media(max-width:420px){.full-profile-section dl>div{grid-template-columns:1fr;gap:3px;padding:10px 16px}}

@@ -11,3 +11,4 @@ test-results/
 .data/avatars/
 .data/backups/
 .data/account-guide/
+.data/private-profile-overrides.json

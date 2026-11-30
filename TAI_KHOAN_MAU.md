@@ -4,7 +4,7 @@
 
 270 sinh viên, 30 giảng viên gồm 5 trưởng khoa. Mật khẩu tài khoản mẫu: vitrung65. Admin giữ nguyên thông tin và mật khẩu, không nằm trong danh sách này.
 
-Các hồ sơ là mô phỏng, riêng thông tin học tập Phạm Minh Nhật theo mẫu cung cấp. Email sinh viên dùng làm tên đăng nhập, không khẳng định hộp thư thực sự tồn tại. Email giảng viên dùng miền example.invalid, không gửi được thư. Không chứa CCCD, địa chỉ nhà, số điện thoại hay tôn giáo.
+Các hồ sơ là mô phỏng, riêng thông tin học tập Phạm Minh Nhật theo mẫu cung cấp. Email sinh viên dùng làm tên đăng nhập, không khẳng định hộp thư thực sự tồn tại. Email giảng viên dùng miền example.invalid, không gửi được thư. Danh sách tài khoản này không chứa thông tin định danh riêng trong hồ sơ.
 
 5 khoa, 15 lớp, 3 hệ học, 2 học kỳ, 50 môn, 120 lớp học phần. Mỗi lớp có 18 sinh viên và học 4 môn mỗi học kỳ. Có 5 mẫu và 12 đợt nháp, chưa công bố, chưa có phiếu trả lời. Mười môn dự phòng chưa mở lớp để thử tạo lớp học phần mới.
 
@@ -568,3 +568,4 @@ Các hồ sơ là mô phỏng, riêng thông tin học tập Phạm Minh Nhật 
 | Học kỳ 2 · 2026–2027 | Viết học thuật | NN106-24NN-TX01-HK2 | Đặng Quốc Bảo |
 | Học kỳ 2 · 2026–2027 | Biên dịch | NN107-24NN-TX01-HK2 | Võ Bảo Ngọc |
 | Học kỳ 2 · 2026–2027 | Phiên dịch | NN108-24NN-TX01-HK2 | Võ Quốc Việt |
+
