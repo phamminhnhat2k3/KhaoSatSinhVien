@@ -17,7 +17,7 @@ export function comparisonPoints(rows: { content: string; average?: number; resp
 export async function getComparison(db: PrismaClient, actor: ResultActor, campaignId: string, courseId: string, selected: string[] = []) {
   const role = resultRole(actor);
   if (role === "DEAN" && !actor.facultyId || role === "LECTURER" && !actor.lecturerId) throw new Error("Tài khoản chưa được phân khoa hoặc giảng viên.");
-  const report = await getCampaignReport(db, campaignId, role === "LECTURER" ? actor.lecturerId! : undefined, role === "DEAN" ? actor.facultyId! : undefined);
+  const report = await getCampaignReport(db, campaignId, role === "LECTURER" ? actor.lecturerId! : undefined, role === "DEAN" ? actor.facultyId! : undefined, role === "ADMIN");
   if (report.evaluationMode !== "LECTURER") throw new Error("Đợt này đánh giá chung môn học, không có điểm riêng để so sánh giảng viên.");
   const campaign = await db.surveyCampaign.findUniqueOrThrow({ where: { id: campaignId }, include: { faculty: true, semester: true, courseTemplate: { include: { questions: { where: { type: "SCALE" }, orderBy: { position: "asc" } } } }, participations: { select: { teachings: { select: { lecturerId: true, courseId: true, course: true, lecturer: { select: { user: { select: { name: true } } } } } } } } } });
   const targets = [...new Map(campaign.participations.flatMap(p => p.teachings).filter(t => role !== "LECTURER" || t.lecturerId === actor.lecturerId).map(t => [`${t.courseId}:${t.lecturerId}`, t])).values()];

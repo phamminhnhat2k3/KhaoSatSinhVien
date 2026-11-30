@@ -2,7 +2,7 @@ import type { PrismaClient } from "@prisma/client";
 import { average, ensureReportAvailable, participationRate } from "./report";
 import {canViewCourseResult} from "./teaching-scope";
 
-export async function getCampaignReport(db: PrismaClient, campaignId: string, lecturerId?: string, facultyId?: string) {
+export async function getCampaignReport(db: PrismaClient, campaignId: string, lecturerId?: string, facultyId?: string, adminLive = false) {
   const campaign = await db.surveyCampaign.findUnique({
     where: { id: campaignId },
     include: {
@@ -26,8 +26,11 @@ export async function getCampaignReport(db: PrismaClient, campaignId: string, le
   const allowedCourses = new Set(targets.map(t => t.courseId));
   const participants = lecturerId && !legacy ? campaign.participations.filter(p => byTeacher?(p.teachings??[]).some(t=>t.lecturerId===lecturerId):p.courses.some(c => allowedCourses.has(c.courseId))) : campaign.participations;
   const submissions = lecturerId && !legacy ? campaign.submissions.filter(s => s.answers.some(a => byTeacher?a.lecturerId===lecturerId:a.courseId && allowedCourses.has(a.courseId))) : campaign.submissions;
-  const minimum = Number(process.env.MIN_REPORT_RESPONSES ?? 5);
-  ensureReportAvailable(campaign.status, submissions.length, minimum, campaign.endsAt);
+  if (adminLive && (lecturerId || facultyId)) throw new Error("Chế độ trực tiếp chỉ dành cho quản trị viên.");
+  const minimum = adminLive ? 1 : Number(process.env.MIN_REPORT_RESPONSES ?? 5);
+  if (adminLive) {
+    if (campaign.status !== "PUBLISHED" && campaign.status !== "CLOSED") throw new Error("Chỉ xem kết quả của đợt đã công bố.");
+  } else ensureReportAvailable(campaign.status, submissions.length, minimum, campaign.endsAt);
   const sections = [
     ...(!lecturerId || legacy ? [{ courseId: null as string | null,lecturerId:null as string|null, name: "", questions: campaign.template.questions, invited: campaign.participations.length }] : []),
     ...(byTeacher?teachings.map(t=>({courseId:t.courseId as string|null,lecturerId:t.lecturerId as string|null,name:`${t.course.code} · ${t.course.name} — ${t.lecturer.user.name}`,questions:campaign.courseTemplate?.questions??[],invited:campaign.participations.filter(p=>(p.teachings??[]).some(x=>x.courseId===t.courseId&&x.lecturerId===t.lecturerId)).length})):targets.map(t => ({ courseId: t.courseId as string | null,lecturerId:null as string|null, name: `${t.course.code} · ${t.course.name}`, questions: campaign.courseTemplate?.questions ?? [], invited: campaign.participations.filter(p => p.courses.some(c => c.courseId === t.courseId)).length })))
@@ -52,7 +55,7 @@ export async function getCampaignReport(db: PrismaClient, campaignId: string, le
       };
     });
   });
-  if (!rows.length) throw new Error(`Các môn thuộc phạm vi chưa đủ tối thiểu ${minimum} phản hồi để mở báo cáo.`);
+  if (!rows.length && !adminLive) throw new Error(`Các môn thuộc phạm vi chưa đủ tối thiểu ${minimum} phản hồi để mở báo cáo.`);
   const completed = participants.filter(p => p.status === "COMPLETED").length;
   return { id: campaign.id, title: campaign.title, semester:campaign.semester?.name??"Đợt khảo sát cũ",startsAt:campaign.startsAt.toISOString(),endsAt:campaign.endsAt.toISOString(),evaluationMode:byTeacher?"LECTURER":"COURSE",minimum,sections:sections.filter(s=>s.questions.length).map(s=>({id:s.courseId?`${s.courseId}${s.lecturerId?`:${s.lecturerId}`:""}`:"common",title:s.name||"Nội dung chung",invited:s.invited,responses:campaign.submissions.filter(sub=>sub.answers.some(a=>a.courseId===s.courseId&&(a.lecturerId??null)===s.lecturerId)).length})),course: legacy ? campaign.targets[0]?.class.course.name : campaign.faculty?.name ?? "Toàn trường", invited: participants.length, completed, participationRate: participationRate(completed, participants.length), responses: submissions.length, questions: rows };
 }

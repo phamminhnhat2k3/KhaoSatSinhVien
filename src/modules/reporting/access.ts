@@ -7,7 +7,7 @@ export async function actorReport(id: string) {
   const user = await db.user.findUnique({ where: { id: session.user.id }, include: { roles: true, lecturer: true } });
   if (!user?.active) throw new Error("Không có quyền truy cập.");
   const roles = user.roles.map(r => r.role);
-  if (roles.includes("ADMIN")) return getCampaignReport(db, id);
+  if (roles.includes("ADMIN")) return getCampaignReport(db, id, undefined, undefined, true);
   if (roles.includes("DEAN")) {
     if (!user.lecturer?.facultyId) throw new Error("Trưởng khoa chưa được phân khoa.");
     return getCampaignReport(db, id, undefined, user.lecturer.facultyId);

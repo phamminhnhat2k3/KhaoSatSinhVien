@@ -31,3 +31,27 @@ test("báo cáo môn dùng đúng người đánh giá môn đó và chặn nhó
     await expect(getCampaignReport(db as never, "c", "unrelated")).rejects.toThrow("phạm vi");
   } finally { vi.unstubAllEnvs(); }
 });
+
+test("admin xem trực tiếp ngay khi đợt còn mở, vai trò khác vẫn phải đợi", async () => {
+  vi.stubEnv("MIN_REPORT_RESPONSES", "5");
+  const campaign = {
+    id: "live", title: "Đợt đang mở", scope: "FACULTY", facultyId: "ck", status: "PUBLISHED",
+    startsAt: new Date("2026-11-01"), endsAt: new Date("2026-12-31"), semesterId: "hk1", faculty: { name: "Cơ khí" },
+    targets: [], courseTargets: [], courseTemplate: null,
+    template: { questions: [{ id: "q", content: "Điểm", type: "SCALE", scaleMin: 1, scaleMax: 5, options: [] }] },
+    participations: [{ status: "COMPLETED", courses: [] }],
+    submissions: [{ answers: [{ questionId: "q", courseId: null, lecturerId: null, value: "4" }] }]
+  };
+  const db = { surveyCampaign: { findUnique: vi.fn().mockResolvedValue(campaign) } };
+  try {
+    const report = await getCampaignReport(db as never, "live", undefined, undefined, true);
+    expect(report).toMatchObject({ minimum: 1, responses: 1, questions: [{ average: 4, suppressed: false }] });
+    campaign.submissions = [];
+    const empty = await getCampaignReport(db as never, "live", undefined, undefined, true);
+    expect(empty).toMatchObject({ responses: 0, questions: [{ suppressed: true }] });
+    await expect(getCampaignReport(db as never, "live")).rejects.toThrow("đóng hoặc hết hạn");
+    await expect(getCampaignReport(db as never, "live", undefined, "ck", true)).rejects.toThrow("quản trị viên");
+    campaign.status = "DRAFT";
+    await expect(getCampaignReport(db as never, "live", undefined, undefined, true)).rejects.toThrow("đã công bố");
+  } finally { vi.unstubAllEnvs(); }
+});
