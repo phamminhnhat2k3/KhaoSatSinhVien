@@ -1,3 +1,4 @@
+import { DemoLoginButton } from "@/components/DemoLoginButton";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { verify } from "argon2";
@@ -44,7 +45,7 @@ export default async function AccountsPage({ searchParams }: { searchParams: Pro
   return <main className={styles.page}>
     <Link href="/login" className={styles.link}>← Đăng nhập</Link>
     <h1>Tài khoản thử nghiệm</h1>
-    <p>Chỉ hiển thị tài khoản demo. Mật khẩu mẫu được đối chiếu với database; tài khoản đã đổi mật khẩu sẽ không hiện mật khẩu cũ.</p>
+    <p>Chọn “Dùng tài khoản này” để điền sẵn email và mật khẩu ở trang đăng nhập. Thao tác sẽ đăng xuất tài khoản đang dùng. Tài khoản đã khóa hoặc đổi mật khẩu không có nút đăng nhập thử.</p>
     {!guide && <p role="status">Chưa có danh sách tài khoản thử nghiệm.</p>}
     <form method="get" className={styles.filters}>
       <label>Tìm kiếm<input name="q" defaultValue={params.q} placeholder="Tên, mã hoặc email" maxLength={100}/></label>
@@ -54,7 +55,8 @@ export default async function AccountsPage({ searchParams }: { searchParams: Pro
       <div className={styles.actions}><button type="submit">Lọc</button><Link href="/accounts">Xóa bộ lọc</Link></div>
     </form>
     <p><strong>{total}</strong> tài khoản phù hợp · Trang {page}/{pages}</p>
-    <div className={styles.table}><table><thead><tr><th>Họ tên</th><th>Email đăng nhập</th><th>Mật khẩu</th><th>Vai trò</th><th>Khoa / Lớp</th><th>Trạng thái</th></tr></thead><tbody>{rows.map(row => <tr key={row.id}><td>{row.name}</td><td><code>{row.email}</code></td><td>{row.password ? <code>{row.password}</code> : <span className={styles.muted}>{row.passwordState}</span>}</td><td>{row.roles}</td><td>{row.faculty}<small>{row.home}</small></td><td>{row.active ? "Hoạt động" : "Đã khóa"}</td></tr>)}</tbody></table>{!rows.length && <p>Không tìm thấy tài khoản phù hợp.</p>}</div>
+    <div className={styles.table}><table><thead><tr><th>Họ tên</th><th>Email đăng nhập</th><th>Mật khẩu</th><th>Vai trò</th><th>Khoa / Lớp</th><th>Trạng thái</th><th>Đăng nhập thử</th></tr></thead><tbody>{rows.map(row => <tr key={row.id}><td>{row.name}</td><td><code>{row.email}</code></td><td>{row.password ? <code>{row.password}</code> : <span className={styles.muted}>{row.passwordState}</span>}</td><td>{row.roles}</td><td>{row.faculty}<small>{row.home}</small></td><td>{row.active ? "Hoạt động" : "Đã khóa"}</td><td>{row.active && row.password ? <DemoLoginButton email={row.email} password={row.password}/> : <span className={styles.muted}>Không khả dụng</span>}</td></tr>)}</tbody></table>{!rows.length && <p>Không tìm thấy tài khoản phù hợp.</p>}</div>
     <nav className={styles.pagination} aria-label="Phân trang tài khoản">{page > 1 ? <Link href={href(page - 1)}>← Trước</Link> : <span/>}{page < pages && <Link href={href(page + 1)}>Sau →</Link>}</nav>
   </main>;
 }
+
