@@ -18,7 +18,7 @@ export default async function SubmissionPage({ params }: { params: Promise<{ id:
   const teachings=[...new Map(submission.answers.filter(a=>a.courseId&&a.course&&a.lecturerId&&a.lecturer).map(a=>[`${a.courseId}:${a.lecturerId}`,{courseId:a.courseId!,course:a.course!,lecturerId:a.lecturerId!,lecturer:a.lecturer!}])).values()];
   const questions = assignedQuestions(submission.campaign, courses,teachings);
   return <AppShell name={user.name} role="Quản trị viên" wide>
-    <Link className="text-button" href={`/admin/campaigns/${id}/responses`}>← Kết quả đợt khảo sát</Link>
+    <Link className="text-button" href={`/admin/campaigns/${id}/responses?view=individual`}>← Từng phiếu ẩn danh</Link>
     <p className="eyebrow">Chi tiết bài đánh giá</p><h1>{submission.campaign.title}</h1>
     <p className="muted">Đã gửi lúc {submission.submittedAt.toLocaleString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh" })}</p>
     <p className="notice">Phiếu ẩn danh · Chỉ hiển thị nội dung đã nộp.</p>

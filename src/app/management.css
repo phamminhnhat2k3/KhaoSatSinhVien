@@ -284,9 +284,17 @@
 .admin-response-title { margin:8px 0 0; font-size:clamp(1.5rem,2.4vw,2rem); line-height:1.3; overflow-wrap:anywhere; }
 .admin-response-intro { align-items:flex-start; margin:12px 0 18px; }
 .admin-response-intro p { margin:0; }
+.admin-response-tabs { display:flex; flex-wrap:wrap; gap:8px; margin:24px 0 8px; border-bottom:1px solid #dce3eb; }
+.admin-response-tabs a { padding:10px 14px; color:#47627b; text-decoration:none; font-weight:600; border-bottom:3px solid transparent; }
+.admin-response-tabs a:hover { color:#0a66c2; }
+.admin-response-tabs a[aria-current="page"] { color:#0a66c2; border-bottom-color:#0a66c2; }
+.report-question-detail>summary { cursor:pointer; }
+.report-question-detail>summary .eyebrow { display:block; margin:0 0 4px 18px; }
+.report-question-detail>summary strong { display:block; margin-left:18px; font-size:1rem; overflow-wrap:anywhere; }
+.report-question-detail>summary .report-question-glance { display:block; margin:8px 0 0 18px; color:#0a66c2; font-size:.85rem; }
+.report-question-detail[open]>summary { padding-bottom:12px; margin-bottom:12px; border-bottom:1px solid #e5eaf0; }
 .admin-raw-submissions { margin-top:24px; scroll-margin-top:20px; }
-.admin-raw-submissions>summary { cursor:pointer; }
-.admin-raw-submissions>summary span { margin-left:12px; font-size:.85rem; }
+.admin-raw-submissions h2 { margin:0; font-size:1.2rem; }
 .admin-raw-submissions>p { margin:16px 0 8px; font-size:.85rem; }
 .admin-submission-list { display:grid; }
 .admin-submission-row { display:grid; grid-template-columns:90px minmax(0,1fr) 18px; align-items:center; gap:12px; padding:12px 4px; border-bottom:1px solid #e5eaf0; color:inherit; text-decoration:none; }
@@ -306,7 +314,7 @@
   .admin-results-row .pill { grid-column:1; grid-row:2; justify-self:start; }
   .admin-results-row-count { grid-column:2; grid-row:1; }
   .admin-results-row>span:last-child { grid-column:2; grid-row:2; text-align:right; }
-  .admin-raw-submissions>summary span { display:block; margin:5px 0 0 20px; }
+  .admin-response-tabs a { flex:1; text-align:center; padding:10px 8px; font-size:.85rem; }
   .admin-submission-row { grid-template-columns:minmax(0,1fr) 18px; gap:4px; }
   .admin-submission-row .muted { grid-column:1; grid-row:2; font-size:.78rem; }
   .admin-submission-row>span:last-child { grid-column:2; grid-row:1/3; }

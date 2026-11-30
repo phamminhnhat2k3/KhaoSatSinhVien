@@ -138,7 +138,7 @@ test.describe("hồ sơ, thông báo và khảo sát xuyên vai trò", () => {
     await login(page, 0);
     await expect(page.getByRole("img", { name: /HCM-UTE/ })).toBeVisible();
     await row.getByRole("link", { name: "Xem bài đánh giá (1)", exact: true }).click();
-    await page.getByText("Xem từng phiếu ẩn danh (1)").click();
+    await expect(page.getByRole("link", { name: "Từng phiếu ẩn danh (1)" })).toHaveAttribute("aria-current", "page");
     await page.getByRole("link", { name: /Phiếu 1/ }).click();
     await expect(page.locator(".submitted-answer").first()).toHaveText("100 điểm · Thang 0–100");
     await expect(page.locator(".submitted-answer").nth(1)).toHaveText("Tài liệu");
