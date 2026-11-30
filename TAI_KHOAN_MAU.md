@@ -1,471 +1,570 @@
-# Tài khoản và hướng dẫn bộ demo mới
+# Bộ dữ liệu nền 300 người dùng
 
 Đăng nhập: http://localhost:3005/login
 
-Mật khẩu chung của tài khoản demo: **vitrung65**. Tài khoản Admin dùng mật khẩu riêng và không có trong danh sách công khai. Database chỉ lưu mật khẩu băm.
+270 sinh viên, 30 giảng viên gồm 5 trưởng khoa. Mật khẩu tài khoản mẫu: vitrung65. Admin giữ nguyên thông tin và mật khẩu, không nằm trong danh sách này.
 
-Bộ dữ liệu: 2 học kỳ, 5 khoa, 15 lớp hành chính, 75 sinh viên, 20 giảng viên trong đó 5 Trưởng khoa, 40 môn, 122 lớp học phần (120 phân công chung và 2 nhóm học riêng). Mỗi lớp có 5 sinh viên và học 4 môn mỗi học kỳ.
+Các hồ sơ là mô phỏng, riêng thông tin học tập Phạm Minh Nhật theo mẫu cung cấp. Email sinh viên dùng làm tên đăng nhập, không khẳng định hộp thư thực sự tồn tại. Email giảng viên dùng miền example.invalid, không gửi được thư. Không chứa CCCD, địa chỉ nhà, số điện thoại hay tôn giáo.
 
-## Các bước nên thử
+5 khoa, 15 lớp, 3 hệ học, 2 học kỳ, 50 môn, 120 lớp học phần. Mỗi lớp có 18 sinh viên và học 4 môn mỗi học kỳ. Có 5 mẫu và 12 đợt nháp, chưa công bố, chưa có phiếu trả lời. Mười môn dự phòng chưa mở lớp để thử tạo lớp học phần mới.
 
-1. Admin: xem tổng quan, người dùng, 3 hệ học, phân công học kỳ và các mẫu. Hai mẫu có chữ ‘Mẫu thử’ chưa được sử dụng, phù hợp thử sửa/xóa.
-2. Mở đợt đã đóng của từng khoa hoặc toàn trường để xem kết quả, từng bài ẩn danh và xuất CSV. Phản hồi đã có đều là dữ liệu mô phỏng.
-3. Sinh viên đuôi 01, 06, 11: chưa làm khảo sát giữa học kỳ của khoa. Đuôi 02, 07, 12: có bản nháp. Đuôi 03, 08, 13: đã hoàn thành khảo sát khoa. Tất cả vẫn có thể xem lịch sử HK2.
-4. Giảng viên thường: xem phân công và kết quả thuộc môn/người dạy của mình. Trưởng khoa: xem kết quả trong khoa.
-5. Admin: sửa hoặc sao chép bản nháp của một khoa, kiểm tra học kỳ → khoa → lớp, xem trước rồi công bố nếu muốn. Đợt nháp mới chỉ chọn lớp Chính quy để dễ kiểm tra giới hạn người nhận.
-6. Thử đợt toàn trường đang mở. Đợt này chỉ có câu hỏi chung về cơ sở vật chất, không có phần môn học hoặc giảng viên.
-7. Thử bộ lọc Chờ bắt đầu và Đã hủy. Đợt chờ bắt đầu chỉ giao cho lớp Chính quy CNTT.
-8. Thử thông báo ở Admin, Sinh viên, Giảng viên, Trưởng khoa và hồ sơ/đổi ảnh đại diện bằng tài khoản mẫu.
-
-## Khoa Công nghệ thông tin (CNTT)
-
-### Giảng viên và Trưởng khoa
+## Công nghệ thông tin
 
 | Mã | Họ tên | Vai trò | Email đăng nhập | Mật khẩu |
 |---|---|---|---|---|
-| GV-CNTT-1 | Nguyễn Minh Anh | Trưởng khoa + Giảng viên | tk.cntt@demo.vn | vitrung65 |
-| GV-CNTT-2 | Trần Quốc Bảo | Giảng viên | gv.cntt2@demo.vn | vitrung65 |
-| GV-CNTT-3 | Lê Hoàng Phúc | Giảng viên | gv.cntt3@demo.vn | vitrung65 |
-| GV-CNTT-4 | Phạm Thị Mai | Giảng viên | gv.cntt4@demo.vn | vitrung65 |
+| GV01001 | Hoàng Minh Quân | Trưởng khoa + Giảng viên | gv.cntt01@example.invalid | vitrung65 |
+| GV01002 | Hoàng Thành Đạt | Giảng viên | gv.cntt02@example.invalid | vitrung65 |
+| GV01003 | Hoàng Thu Hạnh | Giảng viên | gv.cntt03@example.invalid | vitrung65 |
+| GV01004 | Hoàng Gia Huy | Giảng viên | gv.cntt04@example.invalid | vitrung65 |
+| GV01005 | Hoàng Ngọc Trâm | Giảng viên | gv.cntt05@example.invalid | vitrung65 |
+| GV01006 | Hoàng Đức Khang | Giảng viên | gv.cntt06@example.invalid | vitrung65 |
 
-### CNTT25-CQ — Chính quy
-
-Công nghệ thông tin khóa 2025 · Chính quy. 5 sinh viên, 4 môn mỗi học kỳ.
-
-| MSSV | Họ tên | Email đăng nhập | Mật khẩu |
-|---|---|---|---|
-| 25CNTT01 | Nguyễn Minh Nhật | sv.cntt01@demo.vn | vitrung65 |
-| 25CNTT02 | Nguyễn Văn Sang | sv.cntt02@demo.vn | vitrung65 |
-| 25CNTT03 | Nguyễn Thảo Nguyên | sv.cntt03@demo.vn | vitrung65 |
-| 25CNTT04 | Nguyễn Hoàng Nam | sv.cntt04@demo.vn | vitrung65 |
-| 25CNTT05 | Nguyễn Ngọc Anh | sv.cntt05@demo.vn | vitrung65 |
-
-| Học kỳ | Mã môn | Môn học | Lớp học phần | Giảng viên thực dạy |
-|---|---|---|---|---|
-| Học kỳ 2 · 2025–2026 | CNTT101 | Nhập môn lập trình | CNTT101-1-HK2 | Nguyễn Minh Anh (tk.cntt@demo.vn) |
-| Học kỳ 2 · 2025–2026 | CNTT102 | Cấu trúc dữ liệu và giải thuật | CNTT102-1-HK2 | Trần Quốc Bảo (gv.cntt2@demo.vn) |
-| Học kỳ 2 · 2025–2026 | CNTT103 | Cơ sở dữ liệu | CNTT103-1-HK2 | Lê Hoàng Phúc (gv.cntt3@demo.vn) |
-| Học kỳ 2 · 2025–2026 | CNTT104 | Lập trình hướng đối tượng | CNTT104-1-HK2 | Phạm Thị Mai (gv.cntt4@demo.vn) |
-| Học kỳ 1 · 2026–2027 | CNTT105 | Mạng máy tính | CNTT105-1-HK1 | Trần Quốc Bảo (gv.cntt2@demo.vn) |
-| Học kỳ 1 · 2026–2027 | CNTT106 | Công nghệ phần mềm | CNTT106-1-HK1 | Lê Hoàng Phúc (gv.cntt3@demo.vn) |
-| Học kỳ 1 · 2026–2027 | CNTT107 | Lập trình Web | CNTT107-1-HK1 | Phạm Thị Mai (gv.cntt4@demo.vn) |
-| Học kỳ 1 · 2026–2027 | CNTT108 | Trí tuệ nhân tạo | CNTT108-1-HK1 | Nguyễn Minh Anh (tk.cntt@demo.vn) |
-
-### CNTT25-VLVH — Vừa học vừa làm
-
-Công nghệ thông tin khóa 2025 · Vừa học vừa làm. 5 sinh viên, 4 môn mỗi học kỳ.
+### 24CNTT-CQ01 — Công nghệ thông tin khóa 2024 · Chính quy
 
 | MSSV | Họ tên | Email đăng nhập | Mật khẩu |
 |---|---|---|---|
-| 25CNTT06 | Nguyễn Gia Hân | sv.cntt06@demo.vn | vitrung65 |
-| 25CNTT07 | Nguyễn Đức Minh | sv.cntt07@demo.vn | vitrung65 |
-| 25CNTT08 | Nguyễn Thanh Trúc | sv.cntt08@demo.vn | vitrung65 |
-| 25CNTT09 | Nguyễn Quốc Huy | sv.cntt09@demo.vn | vitrung65 |
-| 25CNTT10 | Nguyễn Phương Linh | sv.cntt10@demo.vn | vitrung65 |
+| 24900001 | Nguyễn Minh Anh | 24900001@student.hcmute.edu.vn | vitrung65 |
+| 24900002 | Nguyễn Quốc Bảo | 24900002@student.hcmute.edu.vn | vitrung65 |
+| 24900003 | Nguyễn Hoàng Phúc | 24900003@student.hcmute.edu.vn | vitrung65 |
+| 24900004 | Nguyễn Thảo Linh | 24900004@student.hcmute.edu.vn | vitrung65 |
+| 24900005 | Nguyễn Thanh Tùng | 24900005@student.hcmute.edu.vn | vitrung65 |
+| 24900006 | Nguyễn Ngọc Hà | 24900006@student.hcmute.edu.vn | vitrung65 |
+| 24900007 | Nguyễn Văn Hùng | 24900007@student.hcmute.edu.vn | vitrung65 |
+| 24900008 | Nguyễn Thùy Dương | 24900008@student.hcmute.edu.vn | vitrung65 |
+| 24900009 | Nguyễn Minh Quân | 24900009@student.hcmute.edu.vn | vitrung65 |
+| 24900010 | Nguyễn Thành Đạt | 24900010@student.hcmute.edu.vn | vitrung65 |
+| 24900011 | Nguyễn Thu Hạnh | 24900011@student.hcmute.edu.vn | vitrung65 |
+| 24900012 | Nguyễn Gia Huy | 24900012@student.hcmute.edu.vn | vitrung65 |
+| 24900013 | Nguyễn Ngọc Trâm | 24900013@student.hcmute.edu.vn | vitrung65 |
+| 24900014 | Nguyễn Đức Khang | 24900014@student.hcmute.edu.vn | vitrung65 |
+| 24900015 | Nguyễn Bảo Ngọc | 24900015@student.hcmute.edu.vn | vitrung65 |
+| 24900016 | Nguyễn Quốc Việt | 24900016@student.hcmute.edu.vn | vitrung65 |
+| 24900017 | Nguyễn Khánh An | 24900017@student.hcmute.edu.vn | vitrung65 |
+| 24900018 | Nguyễn Minh Châu | 24900018@student.hcmute.edu.vn | vitrung65 |
 
-| Học kỳ | Mã môn | Môn học | Lớp học phần | Giảng viên thực dạy |
-|---|---|---|---|---|
-| Học kỳ 2 · 2025–2026 | CNTT101 | Nhập môn lập trình | CNTT101-2-HK2 | Trần Quốc Bảo (gv.cntt2@demo.vn) |
-| Học kỳ 2 · 2025–2026 | CNTT102 | Cấu trúc dữ liệu và giải thuật | CNTT102-2-HK2 | Lê Hoàng Phúc (gv.cntt3@demo.vn) |
-| Học kỳ 2 · 2025–2026 | CNTT103 | Cơ sở dữ liệu | CNTT103-2-HK2 | Phạm Thị Mai (gv.cntt4@demo.vn) |
-| Học kỳ 2 · 2025–2026 | CNTT104 | Lập trình hướng đối tượng | CNTT104-2-HK2 | Nguyễn Minh Anh (tk.cntt@demo.vn) |
-| Học kỳ 1 · 2026–2027 | CNTT105 | Mạng máy tính | CNTT105-2-HK1 | Lê Hoàng Phúc (gv.cntt3@demo.vn) |
-| Học kỳ 1 · 2026–2027 | CNTT106 | Công nghệ phần mềm | CNTT106-2-HK1 | Phạm Thị Mai (gv.cntt4@demo.vn) |
-| Học kỳ 1 · 2026–2027 | CNTT107 | Lập trình Web | CNTT107-2-HK1 | Nguyễn Minh Anh (tk.cntt@demo.vn) |
-| Học kỳ 1 · 2026–2027 | CNTT108 | Trí tuệ nhân tạo | CNTT108-2-HK1 | Trần Quốc Bảo (gv.cntt2@demo.vn) |
+| Học kỳ | Môn học | Lớp học phần | Giảng viên |
+|---|---|---|---|
+| Học kỳ 1 · 2026–2027 | Nhập môn lập trình | CNTT101-24CNTT-CQ01-HK1 | Hoàng Minh Quân |
+| Học kỳ 1 · 2026–2027 | Cấu trúc dữ liệu và giải thuật | CNTT102-24CNTT-CQ01-HK1 | Hoàng Thành Đạt |
+| Học kỳ 1 · 2026–2027 | Cơ sở dữ liệu | CNTT103-24CNTT-CQ01-HK1 | Hoàng Thu Hạnh |
+| Học kỳ 1 · 2026–2027 | Lập trình hướng đối tượng | CNTT104-24CNTT-CQ01-HK1 | Hoàng Gia Huy |
+| Học kỳ 2 · 2026–2027 | Mạng máy tính | CNTT105-24CNTT-CQ01-HK2 | Hoàng Thu Hạnh |
+| Học kỳ 2 · 2026–2027 | Công nghệ phần mềm | CNTT106-24CNTT-CQ01-HK2 | Hoàng Gia Huy |
+| Học kỳ 2 · 2026–2027 | Lập trình Web | CNTT107-24CNTT-CQ01-HK2 | Hoàng Ngọc Trâm |
+| Học kỳ 2 · 2026–2027 | Trí tuệ nhân tạo | CNTT108-24CNTT-CQ01-HK2 | Hoàng Đức Khang |
 
-### CNTT25-TX — Đào tạo từ xa
-
-Công nghệ thông tin khóa 2025 · Đào tạo từ xa. 5 sinh viên, 4 môn mỗi học kỳ.
+### 24LC10SP3 — Công nghệ thông tin khóa 2024 · Vừa học vừa làm
 
 | MSSV | Họ tên | Email đăng nhập | Mật khẩu |
 |---|---|---|---|
-| 25CNTT11 | Nguyễn Minh Khang | sv.cntt11@demo.vn | vitrung65 |
-| 25CNTT12 | Nguyễn Bảo Ngọc | sv.cntt12@demo.vn | vitrung65 |
-| 25CNTT13 | Nguyễn Tuấn Kiệt | sv.cntt13@demo.vn | vitrung65 |
-| 25CNTT14 | Nguyễn Khánh Linh | sv.cntt14@demo.vn | vitrung65 |
-| 25CNTT15 | Nguyễn Hải Đăng | sv.cntt15@demo.vn | vitrung65 |
+| 24810119 | Phạm Minh Nhật | 24810119@student.hcmute.edu.vn | vitrung65 |
+| 24900020 | Trần Quốc Bảo | 24900020@student.hcmute.edu.vn | vitrung65 |
+| 24900021 | Trần Hoàng Phúc | 24900021@student.hcmute.edu.vn | vitrung65 |
+| 24900022 | Trần Thảo Linh | 24900022@student.hcmute.edu.vn | vitrung65 |
+| 24900023 | Trần Thanh Tùng | 24900023@student.hcmute.edu.vn | vitrung65 |
+| 24900024 | Trần Ngọc Hà | 24900024@student.hcmute.edu.vn | vitrung65 |
+| 24900025 | Trần Văn Hùng | 24900025@student.hcmute.edu.vn | vitrung65 |
+| 24900026 | Trần Thùy Dương | 24900026@student.hcmute.edu.vn | vitrung65 |
+| 24900027 | Trần Minh Quân | 24900027@student.hcmute.edu.vn | vitrung65 |
+| 24900028 | Trần Thành Đạt | 24900028@student.hcmute.edu.vn | vitrung65 |
+| 24900029 | Trần Thu Hạnh | 24900029@student.hcmute.edu.vn | vitrung65 |
+| 24900030 | Trần Gia Huy | 24900030@student.hcmute.edu.vn | vitrung65 |
+| 24900031 | Trần Ngọc Trâm | 24900031@student.hcmute.edu.vn | vitrung65 |
+| 24900032 | Trần Đức Khang | 24900032@student.hcmute.edu.vn | vitrung65 |
+| 24900033 | Trần Bảo Ngọc | 24900033@student.hcmute.edu.vn | vitrung65 |
+| 24900034 | Trần Quốc Việt | 24900034@student.hcmute.edu.vn | vitrung65 |
+| 24900035 | Trần Khánh An | 24900035@student.hcmute.edu.vn | vitrung65 |
+| 24900036 | Trần Minh Châu | 24900036@student.hcmute.edu.vn | vitrung65 |
 
-| Học kỳ | Mã môn | Môn học | Lớp học phần | Giảng viên thực dạy |
-|---|---|---|---|---|
-| Học kỳ 2 · 2025–2026 | CNTT101 | Nhập môn lập trình | CNTT101-3-HK2 | Lê Hoàng Phúc (gv.cntt3@demo.vn) |
-| Học kỳ 2 · 2025–2026 | CNTT102 | Cấu trúc dữ liệu và giải thuật | CNTT102-3-HK2 | Phạm Thị Mai (gv.cntt4@demo.vn) |
-| Học kỳ 2 · 2025–2026 | CNTT103 | Cơ sở dữ liệu | CNTT103-3-HK2 | Nguyễn Minh Anh (tk.cntt@demo.vn) |
-| Học kỳ 2 · 2025–2026 | CNTT104 | Lập trình hướng đối tượng | CNTT104-3-HK2 | Trần Quốc Bảo (gv.cntt2@demo.vn) |
-| Học kỳ 1 · 2026–2027 | CNTT105 | Mạng máy tính | CNTT105-3-HK1 | Phạm Thị Mai (gv.cntt4@demo.vn) |
-| Học kỳ 1 · 2026–2027 | CNTT106 | Công nghệ phần mềm | CNTT106-3-HK1 | Nguyễn Minh Anh (tk.cntt@demo.vn) |
-| Học kỳ 1 · 2026–2027 | CNTT107 | Lập trình Web | CNTT107-3-HK1 | Trần Quốc Bảo (gv.cntt2@demo.vn) |
-| Học kỳ 1 · 2026–2027 | CNTT108 | Trí tuệ nhân tạo | CNTT108-3-HK1 | Lê Hoàng Phúc (gv.cntt3@demo.vn) |
+| Học kỳ | Môn học | Lớp học phần | Giảng viên |
+|---|---|---|---|
+| Học kỳ 1 · 2026–2027 | Nhập môn lập trình | CNTT101-24LC10SP3-HK1 | Hoàng Thành Đạt |
+| Học kỳ 1 · 2026–2027 | Cấu trúc dữ liệu và giải thuật | CNTT102-24LC10SP3-HK1 | Hoàng Thu Hạnh |
+| Học kỳ 1 · 2026–2027 | Cơ sở dữ liệu | CNTT103-24LC10SP3-HK1 | Hoàng Gia Huy |
+| Học kỳ 1 · 2026–2027 | Lập trình hướng đối tượng | CNTT104-24LC10SP3-HK1 | Hoàng Ngọc Trâm |
+| Học kỳ 2 · 2026–2027 | Mạng máy tính | CNTT105-24LC10SP3-HK2 | Hoàng Gia Huy |
+| Học kỳ 2 · 2026–2027 | Công nghệ phần mềm | CNTT106-24LC10SP3-HK2 | Hoàng Ngọc Trâm |
+| Học kỳ 2 · 2026–2027 | Lập trình Web | CNTT107-24LC10SP3-HK2 | Hoàng Đức Khang |
+| Học kỳ 2 · 2026–2027 | Trí tuệ nhân tạo | CNTT108-24LC10SP3-HK2 | Hoàng Minh Quân |
 
-### Đợt khảo sát của khoa
+### 24CNTT-TX01 — Công nghệ thông tin khóa 2024 · Đào tạo từ xa
 
-| Tên đợt | Trạng thái mẫu | Trang quản trị |
-|---|---|---|
-| Công nghệ thông tin · Kết quả HK2 2025–2026 | closed | /admin/campaigns/cmw3xobup001mqgzskwgimbxp/report |
-| Công nghệ thông tin · Khảo sát giữa HK1 2026–2027 | open | /admin/campaigns/cmw3xocv400jkqgzsxt4oljme/report |
-| Công nghệ thông tin · Bản nháp khảo sát HK1 | draft | /admin/campaigns/cmw3xod3800nyqgzslas3m1ex/review |
-| Công nghệ thông tin · Đợt sắp mở HK1 | scheduled | /admin/campaigns/cmw3xoill0430qgzs0kasel1z/report |
+| MSSV | Họ tên | Email đăng nhập | Mật khẩu |
+|---|---|---|---|
+| 24900037 | Lê Minh Anh | 24900037@student.hcmute.edu.vn | vitrung65 |
+| 24900038 | Lê Quốc Bảo | 24900038@student.hcmute.edu.vn | vitrung65 |
+| 24900039 | Lê Hoàng Phúc | 24900039@student.hcmute.edu.vn | vitrung65 |
+| 24900040 | Lê Thảo Linh | 24900040@student.hcmute.edu.vn | vitrung65 |
+| 24900041 | Lê Thanh Tùng | 24900041@student.hcmute.edu.vn | vitrung65 |
+| 24900042 | Lê Ngọc Hà | 24900042@student.hcmute.edu.vn | vitrung65 |
+| 24900043 | Lê Văn Hùng | 24900043@student.hcmute.edu.vn | vitrung65 |
+| 24900044 | Lê Thùy Dương | 24900044@student.hcmute.edu.vn | vitrung65 |
+| 24900045 | Lê Minh Quân | 24900045@student.hcmute.edu.vn | vitrung65 |
+| 24900046 | Lê Thành Đạt | 24900046@student.hcmute.edu.vn | vitrung65 |
+| 24900047 | Lê Thu Hạnh | 24900047@student.hcmute.edu.vn | vitrung65 |
+| 24900048 | Lê Gia Huy | 24900048@student.hcmute.edu.vn | vitrung65 |
+| 24900049 | Lê Ngọc Trâm | 24900049@student.hcmute.edu.vn | vitrung65 |
+| 24900050 | Lê Đức Khang | 24900050@student.hcmute.edu.vn | vitrung65 |
+| 24900051 | Lê Bảo Ngọc | 24900051@student.hcmute.edu.vn | vitrung65 |
+| 24900052 | Lê Quốc Việt | 24900052@student.hcmute.edu.vn | vitrung65 |
+| 24900053 | Lê Khánh An | 24900053@student.hcmute.edu.vn | vitrung65 |
+| 24900054 | Lê Minh Châu | 24900054@student.hcmute.edu.vn | vitrung65 |
 
-## Khoa Cơ khí (CK)
-
-### Giảng viên và Trưởng khoa
+| Học kỳ | Môn học | Lớp học phần | Giảng viên |
+|---|---|---|---|
+| Học kỳ 1 · 2026–2027 | Nhập môn lập trình | CNTT101-24CNTT-TX01-HK1 | Hoàng Thu Hạnh |
+| Học kỳ 1 · 2026–2027 | Cấu trúc dữ liệu và giải thuật | CNTT102-24CNTT-TX01-HK1 | Hoàng Gia Huy |
+| Học kỳ 1 · 2026–2027 | Cơ sở dữ liệu | CNTT103-24CNTT-TX01-HK1 | Hoàng Ngọc Trâm |
+| Học kỳ 1 · 2026–2027 | Lập trình hướng đối tượng | CNTT104-24CNTT-TX01-HK1 | Hoàng Đức Khang |
+| Học kỳ 2 · 2026–2027 | Mạng máy tính | CNTT105-24CNTT-TX01-HK2 | Hoàng Ngọc Trâm |
+| Học kỳ 2 · 2026–2027 | Công nghệ phần mềm | CNTT106-24CNTT-TX01-HK2 | Hoàng Đức Khang |
+| Học kỳ 2 · 2026–2027 | Lập trình Web | CNTT107-24CNTT-TX01-HK2 | Hoàng Minh Quân |
+| Học kỳ 2 · 2026–2027 | Trí tuệ nhân tạo | CNTT108-24CNTT-TX01-HK2 | Hoàng Thành Đạt |
+## Cơ khí
 
 | Mã | Họ tên | Vai trò | Email đăng nhập | Mật khẩu |
 |---|---|---|---|---|
-| GV-CK-1 | Võ Thanh Tùng | Trưởng khoa + Giảng viên | tk.ck@demo.vn | vitrung65 |
-| GV-CK-2 | Đặng Ngọc Hà | Giảng viên | gv.ck2@demo.vn | vitrung65 |
-| GV-CK-3 | Bùi Văn Hùng | Giảng viên | gv.ck3@demo.vn | vitrung65 |
-| GV-CK-4 | Đỗ Thị Lan | Giảng viên | gv.ck4@demo.vn | vitrung65 |
+| GV02001 | Hoàng Bảo Ngọc | Trưởng khoa + Giảng viên | gv.ck01@example.invalid | vitrung65 |
+| GV02002 | Hoàng Quốc Việt | Giảng viên | gv.ck02@example.invalid | vitrung65 |
+| GV02003 | Hoàng Khánh An | Giảng viên | gv.ck03@example.invalid | vitrung65 |
+| GV02004 | Hoàng Minh Châu | Giảng viên | gv.ck04@example.invalid | vitrung65 |
+| GV02005 | Võ Minh Anh | Giảng viên | gv.ck05@example.invalid | vitrung65 |
+| GV02006 | Võ Quốc Bảo | Giảng viên | gv.ck06@example.invalid | vitrung65 |
 
-### CK25-CQ — Chính quy
-
-Cơ khí khóa 2025 · Chính quy. 5 sinh viên, 4 môn mỗi học kỳ.
-
-| MSSV | Họ tên | Email đăng nhập | Mật khẩu |
-|---|---|---|---|
-| 25CK01 | Trần Minh Nhật | sv.ck01@demo.vn | vitrung65 |
-| 25CK02 | Trần Văn Sang | sv.ck02@demo.vn | vitrung65 |
-| 25CK03 | Trần Thảo Nguyên | sv.ck03@demo.vn | vitrung65 |
-| 25CK04 | Trần Hoàng Nam | sv.ck04@demo.vn | vitrung65 |
-| 25CK05 | Trần Ngọc Anh | sv.ck05@demo.vn | vitrung65 |
-
-| Học kỳ | Mã môn | Môn học | Lớp học phần | Giảng viên thực dạy |
-|---|---|---|---|---|
-| Học kỳ 2 · 2025–2026 | CK101 | Vẽ kỹ thuật | CK101-1-HK2 | Võ Thanh Tùng (tk.ck@demo.vn) |
-| Học kỳ 2 · 2025–2026 | CK102 | Cơ học kỹ thuật | CK102-1-HK2 | Đặng Ngọc Hà (gv.ck2@demo.vn) |
-| Học kỳ 2 · 2025–2026 | CK103 | Sức bền vật liệu | CK103-1-HK2 | Bùi Văn Hùng (gv.ck3@demo.vn) |
-| Học kỳ 2 · 2025–2026 | CK104 | Nguyên lý máy | CK104-1-HK2 | Đỗ Thị Lan (gv.ck4@demo.vn) |
-| Học kỳ 1 · 2026–2027 | CK105 | Chi tiết máy | CK105-1-HK1 | Đặng Ngọc Hà (gv.ck2@demo.vn) |
-| Học kỳ 1 · 2026–2027 | CK106 | Công nghệ chế tạo máy | CK106-1-HK1 | Bùi Văn Hùng (gv.ck3@demo.vn) |
-| Học kỳ 1 · 2026–2027 | CK107 | Dung sai và kỹ thuật đo | CK107-1-HK1 | Đỗ Thị Lan (gv.ck4@demo.vn) |
-| Học kỳ 1 · 2026–2027 | CK108 | Vật liệu cơ khí | CK108-1-HK1 | Võ Thanh Tùng (tk.ck@demo.vn) |
-
-### CK25-VLVH — Vừa học vừa làm
-
-Cơ khí khóa 2025 · Vừa học vừa làm. 5 sinh viên, 4 môn mỗi học kỳ.
+### 24CK-CQ01 — Cơ khí khóa 2024 · Chính quy
 
 | MSSV | Họ tên | Email đăng nhập | Mật khẩu |
 |---|---|---|---|
-| 25CK06 | Trần Gia Hân | sv.ck06@demo.vn | vitrung65 |
-| 25CK07 | Trần Đức Minh | sv.ck07@demo.vn | vitrung65 |
-| 25CK08 | Trần Thanh Trúc | sv.ck08@demo.vn | vitrung65 |
-| 25CK09 | Trần Quốc Huy | sv.ck09@demo.vn | vitrung65 |
-| 25CK10 | Trần Phương Linh | sv.ck10@demo.vn | vitrung65 |
+| 24900055 | Phạm Minh Anh | 24900055@student.hcmute.edu.vn | vitrung65 |
+| 24900056 | Phạm Quốc Bảo | 24900056@student.hcmute.edu.vn | vitrung65 |
+| 24900057 | Phạm Hoàng Phúc | 24900057@student.hcmute.edu.vn | vitrung65 |
+| 24900058 | Phạm Thảo Linh | 24900058@student.hcmute.edu.vn | vitrung65 |
+| 24900059 | Phạm Thanh Tùng | 24900059@student.hcmute.edu.vn | vitrung65 |
+| 24900060 | Phạm Ngọc Hà | 24900060@student.hcmute.edu.vn | vitrung65 |
+| 24900061 | Phạm Văn Hùng | 24900061@student.hcmute.edu.vn | vitrung65 |
+| 24900062 | Phạm Thùy Dương | 24900062@student.hcmute.edu.vn | vitrung65 |
+| 24900063 | Phạm Minh Quân | 24900063@student.hcmute.edu.vn | vitrung65 |
+| 24900064 | Phạm Thành Đạt | 24900064@student.hcmute.edu.vn | vitrung65 |
+| 24900065 | Phạm Thu Hạnh | 24900065@student.hcmute.edu.vn | vitrung65 |
+| 24900066 | Phạm Gia Huy | 24900066@student.hcmute.edu.vn | vitrung65 |
+| 24900067 | Phạm Ngọc Trâm | 24900067@student.hcmute.edu.vn | vitrung65 |
+| 24900068 | Phạm Đức Khang | 24900068@student.hcmute.edu.vn | vitrung65 |
+| 24900069 | Phạm Bảo Ngọc | 24900069@student.hcmute.edu.vn | vitrung65 |
+| 24900070 | Phạm Quốc Việt | 24900070@student.hcmute.edu.vn | vitrung65 |
+| 24900071 | Phạm Khánh An | 24900071@student.hcmute.edu.vn | vitrung65 |
+| 24900072 | Phạm Minh Châu | 24900072@student.hcmute.edu.vn | vitrung65 |
 
-| Học kỳ | Mã môn | Môn học | Lớp học phần | Giảng viên thực dạy |
-|---|---|---|---|---|
-| Học kỳ 2 · 2025–2026 | CK101 | Vẽ kỹ thuật | CK101-2-HK2 | Đặng Ngọc Hà (gv.ck2@demo.vn) |
-| Học kỳ 2 · 2025–2026 | CK102 | Cơ học kỹ thuật | CK102-2-HK2 | Bùi Văn Hùng (gv.ck3@demo.vn) |
-| Học kỳ 2 · 2025–2026 | CK103 | Sức bền vật liệu | CK103-2-HK2 | Đỗ Thị Lan (gv.ck4@demo.vn) |
-| Học kỳ 2 · 2025–2026 | CK104 | Nguyên lý máy | CK104-2-HK2 | Võ Thanh Tùng (tk.ck@demo.vn) |
-| Học kỳ 1 · 2026–2027 | CK105 | Chi tiết máy | CK105-2-HK1 | Bùi Văn Hùng (gv.ck3@demo.vn) |
-| Học kỳ 1 · 2026–2027 | CK106 | Công nghệ chế tạo máy | CK106-2-HK1 | Đỗ Thị Lan (gv.ck4@demo.vn) |
-| Học kỳ 1 · 2026–2027 | CK107 | Dung sai và kỹ thuật đo | CK107-2-HK1 | Võ Thanh Tùng (tk.ck@demo.vn) |
-| Học kỳ 1 · 2026–2027 | CK108 | Vật liệu cơ khí | CK108-2-HK1 | Đặng Ngọc Hà (gv.ck2@demo.vn) |
+| Học kỳ | Môn học | Lớp học phần | Giảng viên |
+|---|---|---|---|
+| Học kỳ 1 · 2026–2027 | Vẽ kỹ thuật | CK101-24CK-CQ01-HK1 | Hoàng Bảo Ngọc |
+| Học kỳ 1 · 2026–2027 | Cơ học kỹ thuật | CK102-24CK-CQ01-HK1 | Hoàng Quốc Việt |
+| Học kỳ 1 · 2026–2027 | Sức bền vật liệu | CK103-24CK-CQ01-HK1 | Hoàng Khánh An |
+| Học kỳ 1 · 2026–2027 | Nguyên lý máy | CK104-24CK-CQ01-HK1 | Hoàng Minh Châu |
+| Học kỳ 2 · 2026–2027 | Chi tiết máy | CK105-24CK-CQ01-HK2 | Hoàng Khánh An |
+| Học kỳ 2 · 2026–2027 | Công nghệ chế tạo máy | CK106-24CK-CQ01-HK2 | Hoàng Minh Châu |
+| Học kỳ 2 · 2026–2027 | Dung sai và kỹ thuật đo | CK107-24CK-CQ01-HK2 | Võ Minh Anh |
+| Học kỳ 2 · 2026–2027 | Vật liệu cơ khí | CK108-24CK-CQ01-HK2 | Võ Quốc Bảo |
 
-### CK25-TX — Đào tạo từ xa
-
-Cơ khí khóa 2025 · Đào tạo từ xa. 5 sinh viên, 4 môn mỗi học kỳ.
+### 24CK-VLVH01 — Cơ khí khóa 2024 · Vừa học vừa làm
 
 | MSSV | Họ tên | Email đăng nhập | Mật khẩu |
 |---|---|---|---|
-| 25CK11 | Trần Minh Khang | sv.ck11@demo.vn | vitrung65 |
-| 25CK12 | Trần Bảo Ngọc | sv.ck12@demo.vn | vitrung65 |
-| 25CK13 | Trần Tuấn Kiệt | sv.ck13@demo.vn | vitrung65 |
-| 25CK14 | Trần Khánh Linh | sv.ck14@demo.vn | vitrung65 |
-| 25CK15 | Trần Hải Đăng | sv.ck15@demo.vn | vitrung65 |
+| 24900073 | Hoàng Minh Anh | 24900073@student.hcmute.edu.vn | vitrung65 |
+| 24900074 | Hoàng Quốc Bảo | 24900074@student.hcmute.edu.vn | vitrung65 |
+| 24900075 | Hoàng Hoàng Phúc | 24900075@student.hcmute.edu.vn | vitrung65 |
+| 24900076 | Hoàng Thảo Linh | 24900076@student.hcmute.edu.vn | vitrung65 |
+| 24900077 | Hoàng Thanh Tùng | 24900077@student.hcmute.edu.vn | vitrung65 |
+| 24900078 | Hoàng Ngọc Hà | 24900078@student.hcmute.edu.vn | vitrung65 |
+| 24900079 | Hoàng Văn Hùng | 24900079@student.hcmute.edu.vn | vitrung65 |
+| 24900080 | Hoàng Thùy Dương | 24900080@student.hcmute.edu.vn | vitrung65 |
+| 24900081 | Hoàng Minh Quân | 24900081@student.hcmute.edu.vn | vitrung65 |
+| 24900082 | Hoàng Thành Đạt | 24900082@student.hcmute.edu.vn | vitrung65 |
+| 24900083 | Hoàng Thu Hạnh | 24900083@student.hcmute.edu.vn | vitrung65 |
+| 24900084 | Hoàng Gia Huy | 24900084@student.hcmute.edu.vn | vitrung65 |
+| 24900085 | Hoàng Ngọc Trâm | 24900085@student.hcmute.edu.vn | vitrung65 |
+| 24900086 | Hoàng Đức Khang | 24900086@student.hcmute.edu.vn | vitrung65 |
+| 24900087 | Hoàng Bảo Ngọc | 24900087@student.hcmute.edu.vn | vitrung65 |
+| 24900088 | Hoàng Quốc Việt | 24900088@student.hcmute.edu.vn | vitrung65 |
+| 24900089 | Hoàng Khánh An | 24900089@student.hcmute.edu.vn | vitrung65 |
+| 24900090 | Hoàng Minh Châu | 24900090@student.hcmute.edu.vn | vitrung65 |
 
-| Học kỳ | Mã môn | Môn học | Lớp học phần | Giảng viên thực dạy |
-|---|---|---|---|---|
-| Học kỳ 2 · 2025–2026 | CK101 | Vẽ kỹ thuật | CK101-3-HK2 | Bùi Văn Hùng (gv.ck3@demo.vn) |
-| Học kỳ 2 · 2025–2026 | CK102 | Cơ học kỹ thuật | CK102-3-HK2 | Đỗ Thị Lan (gv.ck4@demo.vn) |
-| Học kỳ 2 · 2025–2026 | CK103 | Sức bền vật liệu | CK103-3-HK2 | Võ Thanh Tùng (tk.ck@demo.vn) |
-| Học kỳ 2 · 2025–2026 | CK104 | Nguyên lý máy | CK104-3-HK2 | Đặng Ngọc Hà (gv.ck2@demo.vn) |
-| Học kỳ 1 · 2026–2027 | CK105 | Chi tiết máy | CK105-3-HK1 | Đỗ Thị Lan (gv.ck4@demo.vn) |
-| Học kỳ 1 · 2026–2027 | CK106 | Công nghệ chế tạo máy | CK106-3-HK1 | Võ Thanh Tùng (tk.ck@demo.vn) |
-| Học kỳ 1 · 2026–2027 | CK107 | Dung sai và kỹ thuật đo | CK107-3-HK1 | Đặng Ngọc Hà (gv.ck2@demo.vn) |
-| Học kỳ 1 · 2026–2027 | CK108 | Vật liệu cơ khí | CK108-3-HK1 | Bùi Văn Hùng (gv.ck3@demo.vn) |
+| Học kỳ | Môn học | Lớp học phần | Giảng viên |
+|---|---|---|---|
+| Học kỳ 1 · 2026–2027 | Vẽ kỹ thuật | CK101-24CK-VLVH01-HK1 | Hoàng Quốc Việt |
+| Học kỳ 1 · 2026–2027 | Cơ học kỹ thuật | CK102-24CK-VLVH01-HK1 | Hoàng Khánh An |
+| Học kỳ 1 · 2026–2027 | Sức bền vật liệu | CK103-24CK-VLVH01-HK1 | Hoàng Minh Châu |
+| Học kỳ 1 · 2026–2027 | Nguyên lý máy | CK104-24CK-VLVH01-HK1 | Võ Minh Anh |
+| Học kỳ 2 · 2026–2027 | Chi tiết máy | CK105-24CK-VLVH01-HK2 | Hoàng Minh Châu |
+| Học kỳ 2 · 2026–2027 | Công nghệ chế tạo máy | CK106-24CK-VLVH01-HK2 | Võ Minh Anh |
+| Học kỳ 2 · 2026–2027 | Dung sai và kỹ thuật đo | CK107-24CK-VLVH01-HK2 | Võ Quốc Bảo |
+| Học kỳ 2 · 2026–2027 | Vật liệu cơ khí | CK108-24CK-VLVH01-HK2 | Hoàng Bảo Ngọc |
 
-### Đợt khảo sát của khoa
+### 24CK-TX01 — Cơ khí khóa 2024 · Đào tạo từ xa
 
-| Tên đợt | Trạng thái mẫu | Trang quản trị |
-|---|---|---|
-| Cơ khí · Kết quả HK2 2025–2026 | closed | /admin/campaigns/cmw3xod3c00o2qgzspeykfixm/report |
-| Cơ khí · Khảo sát giữa HK1 2026–2027 | open | /admin/campaigns/cmw3xodyd0160qgzs1avxvoye/report |
-| Cơ khí · Bản nháp khảo sát HK1 | draft | /admin/campaigns/cmw3xoe6g01aeqgzsxa6pi730/review |
-| Cơ khí · Đợt đã hủy để thử bộ lọc | cancelled | /admin/campaigns/cmw3xoimh043lqgzsqtagw3dn/report |
+| MSSV | Họ tên | Email đăng nhập | Mật khẩu |
+|---|---|---|---|
+| 24900091 | Võ Minh Anh | 24900091@student.hcmute.edu.vn | vitrung65 |
+| 24900092 | Võ Quốc Bảo | 24900092@student.hcmute.edu.vn | vitrung65 |
+| 24900093 | Võ Hoàng Phúc | 24900093@student.hcmute.edu.vn | vitrung65 |
+| 24900094 | Võ Thảo Linh | 24900094@student.hcmute.edu.vn | vitrung65 |
+| 24900095 | Võ Thanh Tùng | 24900095@student.hcmute.edu.vn | vitrung65 |
+| 24900096 | Võ Ngọc Hà | 24900096@student.hcmute.edu.vn | vitrung65 |
+| 24900097 | Võ Văn Hùng | 24900097@student.hcmute.edu.vn | vitrung65 |
+| 24900098 | Võ Thùy Dương | 24900098@student.hcmute.edu.vn | vitrung65 |
+| 24900099 | Võ Minh Quân | 24900099@student.hcmute.edu.vn | vitrung65 |
+| 24900100 | Võ Thành Đạt | 24900100@student.hcmute.edu.vn | vitrung65 |
+| 24900101 | Võ Thu Hạnh | 24900101@student.hcmute.edu.vn | vitrung65 |
+| 24900102 | Võ Gia Huy | 24900102@student.hcmute.edu.vn | vitrung65 |
+| 24900103 | Võ Ngọc Trâm | 24900103@student.hcmute.edu.vn | vitrung65 |
+| 24900104 | Võ Đức Khang | 24900104@student.hcmute.edu.vn | vitrung65 |
+| 24900105 | Võ Bảo Ngọc | 24900105@student.hcmute.edu.vn | vitrung65 |
+| 24900106 | Võ Quốc Việt | 24900106@student.hcmute.edu.vn | vitrung65 |
+| 24900107 | Võ Khánh An | 24900107@student.hcmute.edu.vn | vitrung65 |
+| 24900108 | Võ Minh Châu | 24900108@student.hcmute.edu.vn | vitrung65 |
 
-## Khoa Điện Điện tử (DDT)
-
-### Giảng viên và Trưởng khoa
+| Học kỳ | Môn học | Lớp học phần | Giảng viên |
+|---|---|---|---|
+| Học kỳ 1 · 2026–2027 | Vẽ kỹ thuật | CK101-24CK-TX01-HK1 | Hoàng Khánh An |
+| Học kỳ 1 · 2026–2027 | Cơ học kỹ thuật | CK102-24CK-TX01-HK1 | Hoàng Minh Châu |
+| Học kỳ 1 · 2026–2027 | Sức bền vật liệu | CK103-24CK-TX01-HK1 | Võ Minh Anh |
+| Học kỳ 1 · 2026–2027 | Nguyên lý máy | CK104-24CK-TX01-HK1 | Võ Quốc Bảo |
+| Học kỳ 2 · 2026–2027 | Chi tiết máy | CK105-24CK-TX01-HK2 | Võ Minh Anh |
+| Học kỳ 2 · 2026–2027 | Công nghệ chế tạo máy | CK106-24CK-TX01-HK2 | Võ Quốc Bảo |
+| Học kỳ 2 · 2026–2027 | Dung sai và kỹ thuật đo | CK107-24CK-TX01-HK2 | Hoàng Bảo Ngọc |
+| Học kỳ 2 · 2026–2027 | Vật liệu cơ khí | CK108-24CK-TX01-HK2 | Hoàng Quốc Việt |
+## Điện Điện tử
 
 | Mã | Họ tên | Vai trò | Email đăng nhập | Mật khẩu |
 |---|---|---|---|---|
-| GV-DDT-1 | Hồ Minh Quân | Trưởng khoa + Giảng viên | tk.ddt@demo.vn | vitrung65 |
-| GV-DDT-2 | Ngô Thành Đạt | Giảng viên | gv.ddt2@demo.vn | vitrung65 |
-| GV-DDT-3 | Dương Thị Hạnh | Giảng viên | gv.ddt3@demo.vn | vitrung65 |
-| GV-DDT-4 | Lý Văn Long | Giảng viên | gv.ddt4@demo.vn | vitrung65 |
+| GV03001 | Võ Hoàng Phúc | Trưởng khoa + Giảng viên | gv.ddt01@example.invalid | vitrung65 |
+| GV03002 | Võ Thảo Linh | Giảng viên | gv.ddt02@example.invalid | vitrung65 |
+| GV03003 | Võ Thanh Tùng | Giảng viên | gv.ddt03@example.invalid | vitrung65 |
+| GV03004 | Võ Ngọc Hà | Giảng viên | gv.ddt04@example.invalid | vitrung65 |
+| GV03005 | Võ Văn Hùng | Giảng viên | gv.ddt05@example.invalid | vitrung65 |
+| GV03006 | Võ Thùy Dương | Giảng viên | gv.ddt06@example.invalid | vitrung65 |
 
-### DDT25-CQ — Chính quy
-
-Điện Điện tử khóa 2025 · Chính quy. 5 sinh viên, 4 môn mỗi học kỳ.
-
-| MSSV | Họ tên | Email đăng nhập | Mật khẩu |
-|---|---|---|---|
-| 25DDT01 | Lê Minh Nhật | sv.ddt01@demo.vn | vitrung65 |
-| 25DDT02 | Lê Văn Sang | sv.ddt02@demo.vn | vitrung65 |
-| 25DDT03 | Lê Thảo Nguyên | sv.ddt03@demo.vn | vitrung65 |
-| 25DDT04 | Lê Hoàng Nam | sv.ddt04@demo.vn | vitrung65 |
-| 25DDT05 | Lê Ngọc Anh | sv.ddt05@demo.vn | vitrung65 |
-
-| Học kỳ | Mã môn | Môn học | Lớp học phần | Giảng viên thực dạy |
-|---|---|---|---|---|
-| Học kỳ 2 · 2025–2026 | DDT101 | Mạch điện | DDT101-1-HK2 | Hồ Minh Quân (tk.ddt@demo.vn) |
-| Học kỳ 2 · 2025–2026 | DDT102 | Điện tử cơ bản | DDT102-1-HK2 | Ngô Thành Đạt (gv.ddt2@demo.vn) |
-| Học kỳ 2 · 2025–2026 | DDT103 | Kỹ thuật số | DDT103-1-HK2 | Dương Thị Hạnh (gv.ddt3@demo.vn) |
-| Học kỳ 2 · 2025–2026 | DDT104 | Máy điện | DDT104-1-HK2 | Lý Văn Long (gv.ddt4@demo.vn) |
-| Học kỳ 1 · 2026–2027 | DDT105 | Đo lường điện | DDT105-1-HK1 | Ngô Thành Đạt (gv.ddt2@demo.vn) |
-| Học kỳ 1 · 2026–2027 | DDT106 | Điện tử công suất | DDT106-1-HK1 | Dương Thị Hạnh (gv.ddt3@demo.vn) |
-| Học kỳ 1 · 2026–2027 | DDT107 | Vi điều khiển | DDT107-1-HK1 | Lý Văn Long (gv.ddt4@demo.vn) |
-| Học kỳ 1 · 2026–2027 | DDT108 | Điều khiển tự động | DDT108-1-HK1 | Hồ Minh Quân (tk.ddt@demo.vn) |
-
-### DDT25-VLVH — Vừa học vừa làm
-
-Điện Điện tử khóa 2025 · Vừa học vừa làm. 5 sinh viên, 4 môn mỗi học kỳ.
+### 24DDT-CQ01 — Điện Điện tử khóa 2024 · Chính quy
 
 | MSSV | Họ tên | Email đăng nhập | Mật khẩu |
 |---|---|---|---|
-| 25DDT06 | Lê Gia Hân | sv.ddt06@demo.vn | vitrung65 |
-| 25DDT07 | Lê Đức Minh | sv.ddt07@demo.vn | vitrung65 |
-| 25DDT08 | Lê Thanh Trúc | sv.ddt08@demo.vn | vitrung65 |
-| 25DDT09 | Lê Quốc Huy | sv.ddt09@demo.vn | vitrung65 |
-| 25DDT10 | Lê Phương Linh | sv.ddt10@demo.vn | vitrung65 |
+| 24900109 | Đặng Minh Anh | 24900109@student.hcmute.edu.vn | vitrung65 |
+| 24900110 | Đặng Quốc Bảo | 24900110@student.hcmute.edu.vn | vitrung65 |
+| 24900111 | Đặng Hoàng Phúc | 24900111@student.hcmute.edu.vn | vitrung65 |
+| 24900112 | Đặng Thảo Linh | 24900112@student.hcmute.edu.vn | vitrung65 |
+| 24900113 | Đặng Thanh Tùng | 24900113@student.hcmute.edu.vn | vitrung65 |
+| 24900114 | Đặng Ngọc Hà | 24900114@student.hcmute.edu.vn | vitrung65 |
+| 24900115 | Đặng Văn Hùng | 24900115@student.hcmute.edu.vn | vitrung65 |
+| 24900116 | Đặng Thùy Dương | 24900116@student.hcmute.edu.vn | vitrung65 |
+| 24900117 | Đặng Minh Quân | 24900117@student.hcmute.edu.vn | vitrung65 |
+| 24900118 | Đặng Thành Đạt | 24900118@student.hcmute.edu.vn | vitrung65 |
+| 24900119 | Đặng Thu Hạnh | 24900119@student.hcmute.edu.vn | vitrung65 |
+| 24900120 | Đặng Gia Huy | 24900120@student.hcmute.edu.vn | vitrung65 |
+| 24900121 | Đặng Ngọc Trâm | 24900121@student.hcmute.edu.vn | vitrung65 |
+| 24900122 | Đặng Đức Khang | 24900122@student.hcmute.edu.vn | vitrung65 |
+| 24900123 | Đặng Bảo Ngọc | 24900123@student.hcmute.edu.vn | vitrung65 |
+| 24900124 | Đặng Quốc Việt | 24900124@student.hcmute.edu.vn | vitrung65 |
+| 24900125 | Đặng Khánh An | 24900125@student.hcmute.edu.vn | vitrung65 |
+| 24900126 | Đặng Minh Châu | 24900126@student.hcmute.edu.vn | vitrung65 |
 
-| Học kỳ | Mã môn | Môn học | Lớp học phần | Giảng viên thực dạy |
-|---|---|---|---|---|
-| Học kỳ 2 · 2025–2026 | DDT101 | Mạch điện | DDT101-2-HK2 | Ngô Thành Đạt (gv.ddt2@demo.vn) |
-| Học kỳ 2 · 2025–2026 | DDT102 | Điện tử cơ bản | DDT102-2-HK2 | Dương Thị Hạnh (gv.ddt3@demo.vn) |
-| Học kỳ 2 · 2025–2026 | DDT103 | Kỹ thuật số | DDT103-2-HK2 | Lý Văn Long (gv.ddt4@demo.vn) |
-| Học kỳ 2 · 2025–2026 | DDT104 | Máy điện | DDT104-2-HK2 | Hồ Minh Quân (tk.ddt@demo.vn) |
-| Học kỳ 1 · 2026–2027 | DDT105 | Đo lường điện | DDT105-2-HK1 | Dương Thị Hạnh (gv.ddt3@demo.vn) |
-| Học kỳ 1 · 2026–2027 | DDT106 | Điện tử công suất | DDT106-2-HK1 | Lý Văn Long (gv.ddt4@demo.vn) |
-| Học kỳ 1 · 2026–2027 | DDT107 | Vi điều khiển | DDT107-2-HK1 | Hồ Minh Quân (tk.ddt@demo.vn) |
-| Học kỳ 1 · 2026–2027 | DDT108 | Điều khiển tự động | DDT108-2-HK1 | Ngô Thành Đạt (gv.ddt2@demo.vn) |
+| Học kỳ | Môn học | Lớp học phần | Giảng viên |
+|---|---|---|---|
+| Học kỳ 1 · 2026–2027 | Mạch điện | DDT101-24DDT-CQ01-HK1 | Võ Hoàng Phúc |
+| Học kỳ 1 · 2026–2027 | Điện tử cơ bản | DDT102-24DDT-CQ01-HK1 | Võ Thảo Linh |
+| Học kỳ 1 · 2026–2027 | Kỹ thuật số | DDT103-24DDT-CQ01-HK1 | Võ Thanh Tùng |
+| Học kỳ 1 · 2026–2027 | Máy điện | DDT104-24DDT-CQ01-HK1 | Võ Ngọc Hà |
+| Học kỳ 2 · 2026–2027 | Đo lường điện | DDT105-24DDT-CQ01-HK2 | Võ Thanh Tùng |
+| Học kỳ 2 · 2026–2027 | Điện tử công suất | DDT106-24DDT-CQ01-HK2 | Võ Ngọc Hà |
+| Học kỳ 2 · 2026–2027 | Vi điều khiển | DDT107-24DDT-CQ01-HK2 | Võ Văn Hùng |
+| Học kỳ 2 · 2026–2027 | Điều khiển tự động | DDT108-24DDT-CQ01-HK2 | Võ Thùy Dương |
 
-### DDT25-TX — Đào tạo từ xa
-
-Điện Điện tử khóa 2025 · Đào tạo từ xa. 5 sinh viên, 4 môn mỗi học kỳ.
+### 24DDT-VLVH01 — Điện Điện tử khóa 2024 · Vừa học vừa làm
 
 | MSSV | Họ tên | Email đăng nhập | Mật khẩu |
 |---|---|---|---|
-| 25DDT11 | Lê Minh Khang | sv.ddt11@demo.vn | vitrung65 |
-| 25DDT12 | Lê Bảo Ngọc | sv.ddt12@demo.vn | vitrung65 |
-| 25DDT13 | Lê Tuấn Kiệt | sv.ddt13@demo.vn | vitrung65 |
-| 25DDT14 | Lê Khánh Linh | sv.ddt14@demo.vn | vitrung65 |
-| 25DDT15 | Lê Hải Đăng | sv.ddt15@demo.vn | vitrung65 |
+| 24900127 | Bùi Minh Anh | 24900127@student.hcmute.edu.vn | vitrung65 |
+| 24900128 | Bùi Quốc Bảo | 24900128@student.hcmute.edu.vn | vitrung65 |
+| 24900129 | Bùi Hoàng Phúc | 24900129@student.hcmute.edu.vn | vitrung65 |
+| 24900130 | Bùi Thảo Linh | 24900130@student.hcmute.edu.vn | vitrung65 |
+| 24900131 | Bùi Thanh Tùng | 24900131@student.hcmute.edu.vn | vitrung65 |
+| 24900132 | Bùi Ngọc Hà | 24900132@student.hcmute.edu.vn | vitrung65 |
+| 24900133 | Bùi Văn Hùng | 24900133@student.hcmute.edu.vn | vitrung65 |
+| 24900134 | Bùi Thùy Dương | 24900134@student.hcmute.edu.vn | vitrung65 |
+| 24900135 | Bùi Minh Quân | 24900135@student.hcmute.edu.vn | vitrung65 |
+| 24900136 | Bùi Thành Đạt | 24900136@student.hcmute.edu.vn | vitrung65 |
+| 24900137 | Bùi Thu Hạnh | 24900137@student.hcmute.edu.vn | vitrung65 |
+| 24900138 | Bùi Gia Huy | 24900138@student.hcmute.edu.vn | vitrung65 |
+| 24900139 | Bùi Ngọc Trâm | 24900139@student.hcmute.edu.vn | vitrung65 |
+| 24900140 | Bùi Đức Khang | 24900140@student.hcmute.edu.vn | vitrung65 |
+| 24900141 | Bùi Bảo Ngọc | 24900141@student.hcmute.edu.vn | vitrung65 |
+| 24900142 | Bùi Quốc Việt | 24900142@student.hcmute.edu.vn | vitrung65 |
+| 24900143 | Bùi Khánh An | 24900143@student.hcmute.edu.vn | vitrung65 |
+| 24900144 | Bùi Minh Châu | 24900144@student.hcmute.edu.vn | vitrung65 |
 
-| Học kỳ | Mã môn | Môn học | Lớp học phần | Giảng viên thực dạy |
-|---|---|---|---|---|
-| Học kỳ 2 · 2025–2026 | DDT101 | Mạch điện | DDT101-3-HK2 | Dương Thị Hạnh (gv.ddt3@demo.vn) |
-| Học kỳ 2 · 2025–2026 | DDT102 | Điện tử cơ bản | DDT102-3-HK2 | Lý Văn Long (gv.ddt4@demo.vn) |
-| Học kỳ 2 · 2025–2026 | DDT103 | Kỹ thuật số | DDT103-3-HK2 | Hồ Minh Quân (tk.ddt@demo.vn) |
-| Học kỳ 2 · 2025–2026 | DDT104 | Máy điện | DDT104-3-HK2 | Ngô Thành Đạt (gv.ddt2@demo.vn) |
-| Học kỳ 1 · 2026–2027 | DDT105 | Đo lường điện | DDT105-3-HK1 | Lý Văn Long (gv.ddt4@demo.vn) |
-| Học kỳ 1 · 2026–2027 | DDT106 | Điện tử công suất | DDT106-3-HK1 | Hồ Minh Quân (tk.ddt@demo.vn) |
-| Học kỳ 1 · 2026–2027 | DDT107 | Vi điều khiển | DDT107-3-HK1 | Ngô Thành Đạt (gv.ddt2@demo.vn) |
-| Học kỳ 1 · 2026–2027 | DDT108 | Điều khiển tự động | DDT108-3-HK1 | Dương Thị Hạnh (gv.ddt3@demo.vn) |
+| Học kỳ | Môn học | Lớp học phần | Giảng viên |
+|---|---|---|---|
+| Học kỳ 1 · 2026–2027 | Mạch điện | DDT101-24DDT-VLVH01-HK1 | Võ Thảo Linh |
+| Học kỳ 1 · 2026–2027 | Điện tử cơ bản | DDT102-24DDT-VLVH01-HK1 | Võ Thanh Tùng |
+| Học kỳ 1 · 2026–2027 | Kỹ thuật số | DDT103-24DDT-VLVH01-HK1 | Võ Ngọc Hà |
+| Học kỳ 1 · 2026–2027 | Máy điện | DDT104-24DDT-VLVH01-HK1 | Võ Văn Hùng |
+| Học kỳ 2 · 2026–2027 | Đo lường điện | DDT105-24DDT-VLVH01-HK2 | Võ Ngọc Hà |
+| Học kỳ 2 · 2026–2027 | Điện tử công suất | DDT106-24DDT-VLVH01-HK2 | Võ Văn Hùng |
+| Học kỳ 2 · 2026–2027 | Vi điều khiển | DDT107-24DDT-VLVH01-HK2 | Võ Thùy Dương |
+| Học kỳ 2 · 2026–2027 | Điều khiển tự động | DDT108-24DDT-VLVH01-HK2 | Võ Hoàng Phúc |
 
-### Đợt khảo sát của khoa
+### 24DDT-TX01 — Điện Điện tử khóa 2024 · Đào tạo từ xa
 
-| Tên đợt | Trạng thái mẫu | Trang quản trị |
-|---|---|---|
-| Điện Điện tử · Kết quả HK2 2025–2026 | closed | /admin/campaigns/cmw3xoe6l01aiqgzs1pbcf9do/report |
-| Điện Điện tử · Khảo sát giữa HK1 2026–2027 | open | /admin/campaigns/cmw3xofb201sgqgzsn656eb3z/report |
-| Điện Điện tử · Bản nháp khảo sát HK1 | draft | /admin/campaigns/cmw3xofgt01wuqgzsk1kuggvy/review |
+| MSSV | Họ tên | Email đăng nhập | Mật khẩu |
+|---|---|---|---|
+| 24900145 | Đỗ Minh Anh | 24900145@student.hcmute.edu.vn | vitrung65 |
+| 24900146 | Đỗ Quốc Bảo | 24900146@student.hcmute.edu.vn | vitrung65 |
+| 24900147 | Đỗ Hoàng Phúc | 24900147@student.hcmute.edu.vn | vitrung65 |
+| 24900148 | Đỗ Thảo Linh | 24900148@student.hcmute.edu.vn | vitrung65 |
+| 24900149 | Đỗ Thanh Tùng | 24900149@student.hcmute.edu.vn | vitrung65 |
+| 24900150 | Đỗ Ngọc Hà | 24900150@student.hcmute.edu.vn | vitrung65 |
+| 24900151 | Đỗ Văn Hùng | 24900151@student.hcmute.edu.vn | vitrung65 |
+| 24900152 | Đỗ Thùy Dương | 24900152@student.hcmute.edu.vn | vitrung65 |
+| 24900153 | Đỗ Minh Quân | 24900153@student.hcmute.edu.vn | vitrung65 |
+| 24900154 | Đỗ Thành Đạt | 24900154@student.hcmute.edu.vn | vitrung65 |
+| 24900155 | Đỗ Thu Hạnh | 24900155@student.hcmute.edu.vn | vitrung65 |
+| 24900156 | Đỗ Gia Huy | 24900156@student.hcmute.edu.vn | vitrung65 |
+| 24900157 | Đỗ Ngọc Trâm | 24900157@student.hcmute.edu.vn | vitrung65 |
+| 24900158 | Đỗ Đức Khang | 24900158@student.hcmute.edu.vn | vitrung65 |
+| 24900159 | Đỗ Bảo Ngọc | 24900159@student.hcmute.edu.vn | vitrung65 |
+| 24900160 | Đỗ Quốc Việt | 24900160@student.hcmute.edu.vn | vitrung65 |
+| 24900161 | Đỗ Khánh An | 24900161@student.hcmute.edu.vn | vitrung65 |
+| 24900162 | Đỗ Minh Châu | 24900162@student.hcmute.edu.vn | vitrung65 |
 
-## Khoa Kinh tế (KT)
-
-### Giảng viên và Trưởng khoa
+| Học kỳ | Môn học | Lớp học phần | Giảng viên |
+|---|---|---|---|
+| Học kỳ 1 · 2026–2027 | Mạch điện | DDT101-24DDT-TX01-HK1 | Võ Thanh Tùng |
+| Học kỳ 1 · 2026–2027 | Điện tử cơ bản | DDT102-24DDT-TX01-HK1 | Võ Ngọc Hà |
+| Học kỳ 1 · 2026–2027 | Kỹ thuật số | DDT103-24DDT-TX01-HK1 | Võ Văn Hùng |
+| Học kỳ 1 · 2026–2027 | Máy điện | DDT104-24DDT-TX01-HK1 | Võ Thùy Dương |
+| Học kỳ 2 · 2026–2027 | Đo lường điện | DDT105-24DDT-TX01-HK2 | Võ Văn Hùng |
+| Học kỳ 2 · 2026–2027 | Điện tử công suất | DDT106-24DDT-TX01-HK2 | Võ Thùy Dương |
+| Học kỳ 2 · 2026–2027 | Vi điều khiển | DDT107-24DDT-TX01-HK2 | Võ Hoàng Phúc |
+| Học kỳ 2 · 2026–2027 | Điều khiển tự động | DDT108-24DDT-TX01-HK2 | Võ Thảo Linh |
+## Kinh tế
 
 | Mã | Họ tên | Vai trò | Email đăng nhập | Mật khẩu |
 |---|---|---|---|---|
-| GV-KT-1 | Nguyễn Thị Thu | Trưởng khoa + Giảng viên | tk.kt@demo.vn | vitrung65 |
-| GV-KT-2 | Trần Đức Huy | Giảng viên | gv.kt2@demo.vn | vitrung65 |
-| GV-KT-3 | Lê Thị Ngọc | Giảng viên | gv.kt3@demo.vn | vitrung65 |
-| GV-KT-4 | Phạm Quốc Việt | Giảng viên | gv.kt4@demo.vn | vitrung65 |
+| GV04001 | Võ Minh Quân | Trưởng khoa + Giảng viên | gv.kt01@example.invalid | vitrung65 |
+| GV04002 | Võ Thành Đạt | Giảng viên | gv.kt02@example.invalid | vitrung65 |
+| GV04003 | Võ Thu Hạnh | Giảng viên | gv.kt03@example.invalid | vitrung65 |
+| GV04004 | Võ Gia Huy | Giảng viên | gv.kt04@example.invalid | vitrung65 |
+| GV04005 | Võ Ngọc Trâm | Giảng viên | gv.kt05@example.invalid | vitrung65 |
+| GV04006 | Võ Đức Khang | Giảng viên | gv.kt06@example.invalid | vitrung65 |
 
-### KT25-CQ — Chính quy
-
-Kinh tế khóa 2025 · Chính quy. 5 sinh viên, 4 môn mỗi học kỳ.
-
-| MSSV | Họ tên | Email đăng nhập | Mật khẩu |
-|---|---|---|---|
-| 25KT01 | Phạm Minh Nhật | sv.kt01@demo.vn | vitrung65 |
-| 25KT02 | Phạm Văn Sang | sv.kt02@demo.vn | vitrung65 |
-| 25KT03 | Phạm Thảo Nguyên | sv.kt03@demo.vn | vitrung65 |
-| 25KT04 | Phạm Hoàng Nam | sv.kt04@demo.vn | vitrung65 |
-| 25KT05 | Phạm Ngọc Anh | sv.kt05@demo.vn | vitrung65 |
-
-| Học kỳ | Mã môn | Môn học | Lớp học phần | Giảng viên thực dạy |
-|---|---|---|---|---|
-| Học kỳ 2 · 2025–2026 | KT101 | Kinh tế vi mô | KT101-1-HK2 | Nguyễn Thị Thu (tk.kt@demo.vn) |
-| Học kỳ 2 · 2025–2026 | KT102 | Kinh tế vĩ mô | KT102-1-HK2 | Trần Đức Huy (gv.kt2@demo.vn) |
-| Học kỳ 2 · 2025–2026 | KT103 | Nguyên lý kế toán | KT103-1-HK2 | Lê Thị Ngọc (gv.kt3@demo.vn) |
-| Học kỳ 2 · 2025–2026 | KT104 | Quản trị học | KT104-1-HK2 | Phạm Quốc Việt (gv.kt4@demo.vn) |
-| Học kỳ 1 · 2026–2027 | KT105 | Marketing căn bản | KT105-1-HK1 | Trần Đức Huy (gv.kt2@demo.vn) |
-| Học kỳ 1 · 2026–2027 | KT106 | Tài chính doanh nghiệp | KT106-1-HK1 | Lê Thị Ngọc (gv.kt3@demo.vn) |
-| Học kỳ 1 · 2026–2027 | KT107 | Quản trị nhân lực | KT107-1-HK1 | Phạm Quốc Việt (gv.kt4@demo.vn) |
-| Học kỳ 1 · 2026–2027 | KT108 | Thống kê kinh doanh | KT108-1-HK1 | Nguyễn Thị Thu (tk.kt@demo.vn) |
-
-### KT25-VLVH — Vừa học vừa làm
-
-Kinh tế khóa 2025 · Vừa học vừa làm. 5 sinh viên, 4 môn mỗi học kỳ.
+### 24KT-CQ01 — Kinh tế khóa 2024 · Chính quy
 
 | MSSV | Họ tên | Email đăng nhập | Mật khẩu |
 |---|---|---|---|
-| 25KT06 | Phạm Gia Hân | sv.kt06@demo.vn | vitrung65 |
-| 25KT07 | Phạm Đức Minh | sv.kt07@demo.vn | vitrung65 |
-| 25KT08 | Phạm Thanh Trúc | sv.kt08@demo.vn | vitrung65 |
-| 25KT09 | Phạm Quốc Huy | sv.kt09@demo.vn | vitrung65 |
-| 25KT10 | Phạm Phương Linh | sv.kt10@demo.vn | vitrung65 |
+| 24900163 | Hồ Minh Anh | 24900163@student.hcmute.edu.vn | vitrung65 |
+| 24900164 | Hồ Quốc Bảo | 24900164@student.hcmute.edu.vn | vitrung65 |
+| 24900165 | Hồ Hoàng Phúc | 24900165@student.hcmute.edu.vn | vitrung65 |
+| 24900166 | Hồ Thảo Linh | 24900166@student.hcmute.edu.vn | vitrung65 |
+| 24900167 | Hồ Thanh Tùng | 24900167@student.hcmute.edu.vn | vitrung65 |
+| 24900168 | Hồ Ngọc Hà | 24900168@student.hcmute.edu.vn | vitrung65 |
+| 24900169 | Hồ Văn Hùng | 24900169@student.hcmute.edu.vn | vitrung65 |
+| 24900170 | Hồ Thùy Dương | 24900170@student.hcmute.edu.vn | vitrung65 |
+| 24900171 | Hồ Minh Quân | 24900171@student.hcmute.edu.vn | vitrung65 |
+| 24900172 | Hồ Thành Đạt | 24900172@student.hcmute.edu.vn | vitrung65 |
+| 24900173 | Hồ Thu Hạnh | 24900173@student.hcmute.edu.vn | vitrung65 |
+| 24900174 | Hồ Gia Huy | 24900174@student.hcmute.edu.vn | vitrung65 |
+| 24900175 | Hồ Ngọc Trâm | 24900175@student.hcmute.edu.vn | vitrung65 |
+| 24900176 | Hồ Đức Khang | 24900176@student.hcmute.edu.vn | vitrung65 |
+| 24900177 | Hồ Bảo Ngọc | 24900177@student.hcmute.edu.vn | vitrung65 |
+| 24900178 | Hồ Quốc Việt | 24900178@student.hcmute.edu.vn | vitrung65 |
+| 24900179 | Hồ Khánh An | 24900179@student.hcmute.edu.vn | vitrung65 |
+| 24900180 | Hồ Minh Châu | 24900180@student.hcmute.edu.vn | vitrung65 |
 
-| Học kỳ | Mã môn | Môn học | Lớp học phần | Giảng viên thực dạy |
-|---|---|---|---|---|
-| Học kỳ 2 · 2025–2026 | KT101 | Kinh tế vi mô | KT101-2-HK2 | Trần Đức Huy (gv.kt2@demo.vn) |
-| Học kỳ 2 · 2025–2026 | KT102 | Kinh tế vĩ mô | KT102-2-HK2 | Lê Thị Ngọc (gv.kt3@demo.vn) |
-| Học kỳ 2 · 2025–2026 | KT103 | Nguyên lý kế toán | KT103-2-HK2 | Phạm Quốc Việt (gv.kt4@demo.vn) |
-| Học kỳ 2 · 2025–2026 | KT104 | Quản trị học | KT104-2-HK2 | Nguyễn Thị Thu (tk.kt@demo.vn) |
-| Học kỳ 1 · 2026–2027 | KT105 | Marketing căn bản | KT105-2-HK1 | Lê Thị Ngọc (gv.kt3@demo.vn) |
-| Học kỳ 1 · 2026–2027 | KT106 | Tài chính doanh nghiệp | KT106-2-HK1 | Phạm Quốc Việt (gv.kt4@demo.vn) |
-| Học kỳ 1 · 2026–2027 | KT107 | Quản trị nhân lực | KT107-2-HK1 | Nguyễn Thị Thu (tk.kt@demo.vn) |
-| Học kỳ 1 · 2026–2027 | KT108 | Thống kê kinh doanh | KT108-2-HK1 | Trần Đức Huy (gv.kt2@demo.vn) |
+| Học kỳ | Môn học | Lớp học phần | Giảng viên |
+|---|---|---|---|
+| Học kỳ 1 · 2026–2027 | Kinh tế vi mô | KT101-24KT-CQ01-HK1 | Võ Minh Quân |
+| Học kỳ 1 · 2026–2027 | Kinh tế vĩ mô | KT102-24KT-CQ01-HK1 | Võ Thành Đạt |
+| Học kỳ 1 · 2026–2027 | Nguyên lý kế toán | KT103-24KT-CQ01-HK1 | Võ Thu Hạnh |
+| Học kỳ 1 · 2026–2027 | Quản trị học | KT104-24KT-CQ01-HK1 | Võ Gia Huy |
+| Học kỳ 2 · 2026–2027 | Marketing căn bản | KT105-24KT-CQ01-HK2 | Võ Thu Hạnh |
+| Học kỳ 2 · 2026–2027 | Tài chính doanh nghiệp | KT106-24KT-CQ01-HK2 | Võ Gia Huy |
+| Học kỳ 2 · 2026–2027 | Quản trị nhân lực | KT107-24KT-CQ01-HK2 | Võ Ngọc Trâm |
+| Học kỳ 2 · 2026–2027 | Thống kê kinh doanh | KT108-24KT-CQ01-HK2 | Võ Đức Khang |
 
-### KT25-TX — Đào tạo từ xa
-
-Kinh tế khóa 2025 · Đào tạo từ xa. 5 sinh viên, 4 môn mỗi học kỳ.
+### 24KT-VLVH01 — Kinh tế khóa 2024 · Vừa học vừa làm
 
 | MSSV | Họ tên | Email đăng nhập | Mật khẩu |
 |---|---|---|---|
-| 25KT11 | Phạm Minh Khang | sv.kt11@demo.vn | vitrung65 |
-| 25KT12 | Phạm Bảo Ngọc | sv.kt12@demo.vn | vitrung65 |
-| 25KT13 | Phạm Tuấn Kiệt | sv.kt13@demo.vn | vitrung65 |
-| 25KT14 | Phạm Khánh Linh | sv.kt14@demo.vn | vitrung65 |
-| 25KT15 | Phạm Hải Đăng | sv.kt15@demo.vn | vitrung65 |
+| 24900181 | Ngô Minh Anh | 24900181@student.hcmute.edu.vn | vitrung65 |
+| 24900182 | Ngô Quốc Bảo | 24900182@student.hcmute.edu.vn | vitrung65 |
+| 24900183 | Ngô Hoàng Phúc | 24900183@student.hcmute.edu.vn | vitrung65 |
+| 24900184 | Ngô Thảo Linh | 24900184@student.hcmute.edu.vn | vitrung65 |
+| 24900185 | Ngô Thanh Tùng | 24900185@student.hcmute.edu.vn | vitrung65 |
+| 24900186 | Ngô Ngọc Hà | 24900186@student.hcmute.edu.vn | vitrung65 |
+| 24900187 | Ngô Văn Hùng | 24900187@student.hcmute.edu.vn | vitrung65 |
+| 24900188 | Ngô Thùy Dương | 24900188@student.hcmute.edu.vn | vitrung65 |
+| 24900189 | Ngô Minh Quân | 24900189@student.hcmute.edu.vn | vitrung65 |
+| 24900190 | Ngô Thành Đạt | 24900190@student.hcmute.edu.vn | vitrung65 |
+| 24900191 | Ngô Thu Hạnh | 24900191@student.hcmute.edu.vn | vitrung65 |
+| 24900192 | Ngô Gia Huy | 24900192@student.hcmute.edu.vn | vitrung65 |
+| 24900193 | Ngô Ngọc Trâm | 24900193@student.hcmute.edu.vn | vitrung65 |
+| 24900194 | Ngô Đức Khang | 24900194@student.hcmute.edu.vn | vitrung65 |
+| 24900195 | Ngô Bảo Ngọc | 24900195@student.hcmute.edu.vn | vitrung65 |
+| 24900196 | Ngô Quốc Việt | 24900196@student.hcmute.edu.vn | vitrung65 |
+| 24900197 | Ngô Khánh An | 24900197@student.hcmute.edu.vn | vitrung65 |
+| 24900198 | Ngô Minh Châu | 24900198@student.hcmute.edu.vn | vitrung65 |
 
-| Học kỳ | Mã môn | Môn học | Lớp học phần | Giảng viên thực dạy |
-|---|---|---|---|---|
-| Học kỳ 2 · 2025–2026 | KT101 | Kinh tế vi mô | KT101-3-HK2 | Lê Thị Ngọc (gv.kt3@demo.vn) |
-| Học kỳ 2 · 2025–2026 | KT102 | Kinh tế vĩ mô | KT102-3-HK2 | Phạm Quốc Việt (gv.kt4@demo.vn) |
-| Học kỳ 2 · 2025–2026 | KT103 | Nguyên lý kế toán | KT103-3-HK2 | Nguyễn Thị Thu (tk.kt@demo.vn) |
-| Học kỳ 2 · 2025–2026 | KT104 | Quản trị học | KT104-3-HK2 | Trần Đức Huy (gv.kt2@demo.vn) |
-| Học kỳ 1 · 2026–2027 | KT105 | Marketing căn bản | KT105-3-HK1 | Phạm Quốc Việt (gv.kt4@demo.vn) |
-| Học kỳ 1 · 2026–2027 | KT106 | Tài chính doanh nghiệp | KT106-3-HK1 | Nguyễn Thị Thu (tk.kt@demo.vn) |
-| Học kỳ 1 · 2026–2027 | KT107 | Quản trị nhân lực | KT107-3-HK1 | Trần Đức Huy (gv.kt2@demo.vn) |
-| Học kỳ 1 · 2026–2027 | KT108 | Thống kê kinh doanh | KT108-3-HK1 | Lê Thị Ngọc (gv.kt3@demo.vn) |
+| Học kỳ | Môn học | Lớp học phần | Giảng viên |
+|---|---|---|---|
+| Học kỳ 1 · 2026–2027 | Kinh tế vi mô | KT101-24KT-VLVH01-HK1 | Võ Thành Đạt |
+| Học kỳ 1 · 2026–2027 | Kinh tế vĩ mô | KT102-24KT-VLVH01-HK1 | Võ Thu Hạnh |
+| Học kỳ 1 · 2026–2027 | Nguyên lý kế toán | KT103-24KT-VLVH01-HK1 | Võ Gia Huy |
+| Học kỳ 1 · 2026–2027 | Quản trị học | KT104-24KT-VLVH01-HK1 | Võ Ngọc Trâm |
+| Học kỳ 2 · 2026–2027 | Marketing căn bản | KT105-24KT-VLVH01-HK2 | Võ Gia Huy |
+| Học kỳ 2 · 2026–2027 | Tài chính doanh nghiệp | KT106-24KT-VLVH01-HK2 | Võ Ngọc Trâm |
+| Học kỳ 2 · 2026–2027 | Quản trị nhân lực | KT107-24KT-VLVH01-HK2 | Võ Đức Khang |
+| Học kỳ 2 · 2026–2027 | Thống kê kinh doanh | KT108-24KT-VLVH01-HK2 | Võ Minh Quân |
 
-### Đợt khảo sát của khoa
+### 24KT-TX01 — Kinh tế khóa 2024 · Đào tạo từ xa
 
-| Tên đợt | Trạng thái mẫu | Trang quản trị |
-|---|---|---|
-| Kinh tế · Kết quả HK2 2025–2026 | closed | /admin/campaigns/cmw3xofgx01wyqgzsl5ef5mmj/report |
-| Kinh tế · Khảo sát giữa HK1 2026–2027 | open | /admin/campaigns/cmw3xofpv02ewqgzsbeogax78/report |
-| Kinh tế · Bản nháp khảo sát HK1 | draft | /admin/campaigns/cmw3xofs902jaqgzshtfl59p8/review |
+| MSSV | Họ tên | Email đăng nhập | Mật khẩu |
+|---|---|---|---|
+| 24900199 | Dương Minh Anh | 24900199@student.hcmute.edu.vn | vitrung65 |
+| 24900200 | Dương Quốc Bảo | 24900200@student.hcmute.edu.vn | vitrung65 |
+| 24900201 | Dương Hoàng Phúc | 24900201@student.hcmute.edu.vn | vitrung65 |
+| 24900202 | Dương Thảo Linh | 24900202@student.hcmute.edu.vn | vitrung65 |
+| 24900203 | Dương Thanh Tùng | 24900203@student.hcmute.edu.vn | vitrung65 |
+| 24900204 | Dương Ngọc Hà | 24900204@student.hcmute.edu.vn | vitrung65 |
+| 24900205 | Dương Văn Hùng | 24900205@student.hcmute.edu.vn | vitrung65 |
+| 24900206 | Dương Thùy Dương | 24900206@student.hcmute.edu.vn | vitrung65 |
+| 24900207 | Dương Minh Quân | 24900207@student.hcmute.edu.vn | vitrung65 |
+| 24900208 | Dương Thành Đạt | 24900208@student.hcmute.edu.vn | vitrung65 |
+| 24900209 | Dương Thu Hạnh | 24900209@student.hcmute.edu.vn | vitrung65 |
+| 24900210 | Dương Gia Huy | 24900210@student.hcmute.edu.vn | vitrung65 |
+| 24900211 | Dương Ngọc Trâm | 24900211@student.hcmute.edu.vn | vitrung65 |
+| 24900212 | Dương Đức Khang | 24900212@student.hcmute.edu.vn | vitrung65 |
+| 24900213 | Dương Bảo Ngọc | 24900213@student.hcmute.edu.vn | vitrung65 |
+| 24900214 | Dương Quốc Việt | 24900214@student.hcmute.edu.vn | vitrung65 |
+| 24900215 | Dương Khánh An | 24900215@student.hcmute.edu.vn | vitrung65 |
+| 24900216 | Dương Minh Châu | 24900216@student.hcmute.edu.vn | vitrung65 |
 
-## Khoa Ngoại ngữ (NN)
-
-### Giảng viên và Trưởng khoa
+| Học kỳ | Môn học | Lớp học phần | Giảng viên |
+|---|---|---|---|
+| Học kỳ 1 · 2026–2027 | Kinh tế vi mô | KT101-24KT-TX01-HK1 | Võ Thu Hạnh |
+| Học kỳ 1 · 2026–2027 | Kinh tế vĩ mô | KT102-24KT-TX01-HK1 | Võ Gia Huy |
+| Học kỳ 1 · 2026–2027 | Nguyên lý kế toán | KT103-24KT-TX01-HK1 | Võ Ngọc Trâm |
+| Học kỳ 1 · 2026–2027 | Quản trị học | KT104-24KT-TX01-HK1 | Võ Đức Khang |
+| Học kỳ 2 · 2026–2027 | Marketing căn bản | KT105-24KT-TX01-HK2 | Võ Ngọc Trâm |
+| Học kỳ 2 · 2026–2027 | Tài chính doanh nghiệp | KT106-24KT-TX01-HK2 | Võ Đức Khang |
+| Học kỳ 2 · 2026–2027 | Quản trị nhân lực | KT107-24KT-TX01-HK2 | Võ Minh Quân |
+| Học kỳ 2 · 2026–2027 | Thống kê kinh doanh | KT108-24KT-TX01-HK2 | Võ Thành Đạt |
+## Ngoại ngữ
 
 | Mã | Họ tên | Vai trò | Email đăng nhập | Mật khẩu |
 |---|---|---|---|---|
-| GV-NN-1 | Võ Thị Ánh | Trưởng khoa + Giảng viên | tk.nn@demo.vn | vitrung65 |
-| GV-NN-2 | Đặng Minh Khoa | Giảng viên | gv.nn2@demo.vn | vitrung65 |
-| GV-NN-3 | Bùi Thanh Sơn | Giảng viên | gv.nn3@demo.vn | vitrung65 |
-| GV-NN-4 | Đỗ Ngọc Yến | Giảng viên | gv.nn4@demo.vn | vitrung65 |
+| GV05001 | Võ Bảo Ngọc | Trưởng khoa + Giảng viên | gv.nn01@example.invalid | vitrung65 |
+| GV05002 | Võ Quốc Việt | Giảng viên | gv.nn02@example.invalid | vitrung65 |
+| GV05003 | Võ Khánh An | Giảng viên | gv.nn03@example.invalid | vitrung65 |
+| GV05004 | Võ Minh Châu | Giảng viên | gv.nn04@example.invalid | vitrung65 |
+| GV05005 | Đặng Minh Anh | Giảng viên | gv.nn05@example.invalid | vitrung65 |
+| GV05006 | Đặng Quốc Bảo | Giảng viên | gv.nn06@example.invalid | vitrung65 |
 
-### NN25-CQ — Chính quy
-
-Ngoại ngữ khóa 2025 · Chính quy. 5 sinh viên, 4 môn mỗi học kỳ.
-
-| MSSV | Họ tên | Email đăng nhập | Mật khẩu |
-|---|---|---|---|
-| 25NN01 | Võ Minh Nhật | sv.nn01@demo.vn | vitrung65 |
-| 25NN02 | Võ Văn Sang | sv.nn02@demo.vn | vitrung65 |
-| 25NN03 | Võ Thảo Nguyên | sv.nn03@demo.vn | vitrung65 |
-| 25NN04 | Võ Hoàng Nam | sv.nn04@demo.vn | vitrung65 |
-| 25NN05 | Võ Ngọc Anh | sv.nn05@demo.vn | vitrung65 |
-
-| Học kỳ | Mã môn | Môn học | Lớp học phần | Giảng viên thực dạy |
-|---|---|---|---|---|
-| Học kỳ 2 · 2025–2026 | NN101 | Ngữ âm tiếng Anh | NN101-1-HK2 | Võ Thị Ánh (tk.nn@demo.vn) |
-| Học kỳ 2 · 2025–2026 | NN102 | Ngữ pháp tiếng Anh | NN102-1-HK2 | Đặng Minh Khoa (gv.nn2@demo.vn) |
-| Học kỳ 2 · 2025–2026 | NN103 | Nghe hiểu | NN103-1-HK2 | Bùi Thanh Sơn (gv.nn3@demo.vn) |
-| Học kỳ 2 · 2025–2026 | NN104 | Nói tiếng Anh | NN104-1-HK2 | Đỗ Ngọc Yến (gv.nn4@demo.vn) |
-| Học kỳ 1 · 2026–2027 | NN105 | Đọc hiểu | NN105-1-HK1 | Đặng Minh Khoa (gv.nn2@demo.vn) |
-| Học kỳ 1 · 2026–2027 | NN106 | Viết học thuật | NN106-1-HK1 | Bùi Thanh Sơn (gv.nn3@demo.vn) |
-| Học kỳ 1 · 2026–2027 | NN107 | Biên dịch | NN107-1-HK1 | Đỗ Ngọc Yến (gv.nn4@demo.vn) |
-| Học kỳ 1 · 2026–2027 | NN108 | Phiên dịch | NN108-1-HK1 | Võ Thị Ánh (tk.nn@demo.vn) |
-
-### NN25-VLVH — Vừa học vừa làm
-
-Ngoại ngữ khóa 2025 · Vừa học vừa làm. 5 sinh viên, 4 môn mỗi học kỳ.
+### 24NN-CQ01 — Ngoại ngữ khóa 2024 · Chính quy
 
 | MSSV | Họ tên | Email đăng nhập | Mật khẩu |
 |---|---|---|---|
-| 25NN06 | Võ Gia Hân | sv.nn06@demo.vn | vitrung65 |
-| 25NN07 | Võ Đức Minh | sv.nn07@demo.vn | vitrung65 |
-| 25NN08 | Võ Thanh Trúc | sv.nn08@demo.vn | vitrung65 |
-| 25NN09 | Võ Quốc Huy | sv.nn09@demo.vn | vitrung65 |
-| 25NN10 | Võ Phương Linh | sv.nn10@demo.vn | vitrung65 |
+| 24900217 | Lý Minh Anh | 24900217@student.hcmute.edu.vn | vitrung65 |
+| 24900218 | Lý Quốc Bảo | 24900218@student.hcmute.edu.vn | vitrung65 |
+| 24900219 | Lý Hoàng Phúc | 24900219@student.hcmute.edu.vn | vitrung65 |
+| 24900220 | Lý Thảo Linh | 24900220@student.hcmute.edu.vn | vitrung65 |
+| 24900221 | Lý Thanh Tùng | 24900221@student.hcmute.edu.vn | vitrung65 |
+| 24900222 | Lý Ngọc Hà | 24900222@student.hcmute.edu.vn | vitrung65 |
+| 24900223 | Lý Văn Hùng | 24900223@student.hcmute.edu.vn | vitrung65 |
+| 24900224 | Lý Thùy Dương | 24900224@student.hcmute.edu.vn | vitrung65 |
+| 24900225 | Lý Minh Quân | 24900225@student.hcmute.edu.vn | vitrung65 |
+| 24900226 | Lý Thành Đạt | 24900226@student.hcmute.edu.vn | vitrung65 |
+| 24900227 | Lý Thu Hạnh | 24900227@student.hcmute.edu.vn | vitrung65 |
+| 24900228 | Lý Gia Huy | 24900228@student.hcmute.edu.vn | vitrung65 |
+| 24900229 | Lý Ngọc Trâm | 24900229@student.hcmute.edu.vn | vitrung65 |
+| 24900230 | Lý Đức Khang | 24900230@student.hcmute.edu.vn | vitrung65 |
+| 24900231 | Lý Bảo Ngọc | 24900231@student.hcmute.edu.vn | vitrung65 |
+| 24900232 | Lý Quốc Việt | 24900232@student.hcmute.edu.vn | vitrung65 |
+| 24900233 | Lý Khánh An | 24900233@student.hcmute.edu.vn | vitrung65 |
+| 24900234 | Lý Minh Châu | 24900234@student.hcmute.edu.vn | vitrung65 |
 
-| Học kỳ | Mã môn | Môn học | Lớp học phần | Giảng viên thực dạy |
-|---|---|---|---|---|
-| Học kỳ 2 · 2025–2026 | NN101 | Ngữ âm tiếng Anh | NN101-2-HK2 | Đặng Minh Khoa (gv.nn2@demo.vn) |
-| Học kỳ 2 · 2025–2026 | NN102 | Ngữ pháp tiếng Anh | NN102-2-HK2 | Bùi Thanh Sơn (gv.nn3@demo.vn) |
-| Học kỳ 2 · 2025–2026 | NN103 | Nghe hiểu | NN103-2-HK2 | Đỗ Ngọc Yến (gv.nn4@demo.vn) |
-| Học kỳ 2 · 2025–2026 | NN104 | Nói tiếng Anh | NN104-2-HK2 | Võ Thị Ánh (tk.nn@demo.vn) |
-| Học kỳ 1 · 2026–2027 | NN105 | Đọc hiểu | NN105-2-HK1 | Bùi Thanh Sơn (gv.nn3@demo.vn) |
-| Học kỳ 1 · 2026–2027 | NN106 | Viết học thuật | NN106-2-HK1 | Đỗ Ngọc Yến (gv.nn4@demo.vn) |
-| Học kỳ 1 · 2026–2027 | NN107 | Biên dịch | NN107-2-HK1 | Võ Thị Ánh (tk.nn@demo.vn) |
-| Học kỳ 1 · 2026–2027 | NN108 | Phiên dịch | NN108-2-HK1 | Đặng Minh Khoa (gv.nn2@demo.vn) |
+| Học kỳ | Môn học | Lớp học phần | Giảng viên |
+|---|---|---|---|
+| Học kỳ 1 · 2026–2027 | Ngữ âm tiếng Anh | NN101-24NN-CQ01-HK1 | Võ Bảo Ngọc |
+| Học kỳ 1 · 2026–2027 | Ngữ pháp tiếng Anh | NN102-24NN-CQ01-HK1 | Võ Quốc Việt |
+| Học kỳ 1 · 2026–2027 | Nghe hiểu | NN103-24NN-CQ01-HK1 | Võ Khánh An |
+| Học kỳ 1 · 2026–2027 | Nói tiếng Anh | NN104-24NN-CQ01-HK1 | Võ Minh Châu |
+| Học kỳ 2 · 2026–2027 | Đọc hiểu | NN105-24NN-CQ01-HK2 | Võ Khánh An |
+| Học kỳ 2 · 2026–2027 | Viết học thuật | NN106-24NN-CQ01-HK2 | Võ Minh Châu |
+| Học kỳ 2 · 2026–2027 | Biên dịch | NN107-24NN-CQ01-HK2 | Đặng Minh Anh |
+| Học kỳ 2 · 2026–2027 | Phiên dịch | NN108-24NN-CQ01-HK2 | Đặng Quốc Bảo |
 
-### NN25-TX — Đào tạo từ xa
-
-Ngoại ngữ khóa 2025 · Đào tạo từ xa. 5 sinh viên, 4 môn mỗi học kỳ.
+### 24NN-VLVH01 — Ngoại ngữ khóa 2024 · Vừa học vừa làm
 
 | MSSV | Họ tên | Email đăng nhập | Mật khẩu |
 |---|---|---|---|
-| 25NN11 | Võ Minh Khang | sv.nn11@demo.vn | vitrung65 |
-| 25NN12 | Võ Bảo Ngọc | sv.nn12@demo.vn | vitrung65 |
-| 25NN13 | Võ Tuấn Kiệt | sv.nn13@demo.vn | vitrung65 |
-| 25NN14 | Võ Khánh Linh | sv.nn14@demo.vn | vitrung65 |
-| 25NN15 | Võ Hải Đăng | sv.nn15@demo.vn | vitrung65 |
+| 24900235 | Phan Minh Anh | 24900235@student.hcmute.edu.vn | vitrung65 |
+| 24900236 | Phan Quốc Bảo | 24900236@student.hcmute.edu.vn | vitrung65 |
+| 24900237 | Phan Hoàng Phúc | 24900237@student.hcmute.edu.vn | vitrung65 |
+| 24900238 | Phan Thảo Linh | 24900238@student.hcmute.edu.vn | vitrung65 |
+| 24900239 | Phan Thanh Tùng | 24900239@student.hcmute.edu.vn | vitrung65 |
+| 24900240 | Phan Ngọc Hà | 24900240@student.hcmute.edu.vn | vitrung65 |
+| 24900241 | Phan Văn Hùng | 24900241@student.hcmute.edu.vn | vitrung65 |
+| 24900242 | Phan Thùy Dương | 24900242@student.hcmute.edu.vn | vitrung65 |
+| 24900243 | Phan Minh Quân | 24900243@student.hcmute.edu.vn | vitrung65 |
+| 24900244 | Phan Thành Đạt | 24900244@student.hcmute.edu.vn | vitrung65 |
+| 24900245 | Phan Thu Hạnh | 24900245@student.hcmute.edu.vn | vitrung65 |
+| 24900246 | Phan Gia Huy | 24900246@student.hcmute.edu.vn | vitrung65 |
+| 24900247 | Phan Ngọc Trâm | 24900247@student.hcmute.edu.vn | vitrung65 |
+| 24900248 | Phan Đức Khang | 24900248@student.hcmute.edu.vn | vitrung65 |
+| 24900249 | Phan Bảo Ngọc | 24900249@student.hcmute.edu.vn | vitrung65 |
+| 24900250 | Phan Quốc Việt | 24900250@student.hcmute.edu.vn | vitrung65 |
+| 24900251 | Phan Khánh An | 24900251@student.hcmute.edu.vn | vitrung65 |
+| 24900252 | Phan Minh Châu | 24900252@student.hcmute.edu.vn | vitrung65 |
 
-| Học kỳ | Mã môn | Môn học | Lớp học phần | Giảng viên thực dạy |
-|---|---|---|---|---|
-| Học kỳ 2 · 2025–2026 | NN101 | Ngữ âm tiếng Anh | NN101-3-HK2 | Bùi Thanh Sơn (gv.nn3@demo.vn) |
-| Học kỳ 2 · 2025–2026 | NN102 | Ngữ pháp tiếng Anh | NN102-3-HK2 | Đỗ Ngọc Yến (gv.nn4@demo.vn) |
-| Học kỳ 2 · 2025–2026 | NN103 | Nghe hiểu | NN103-3-HK2 | Võ Thị Ánh (tk.nn@demo.vn) |
-| Học kỳ 2 · 2025–2026 | NN104 | Nói tiếng Anh | NN104-3-HK2 | Đặng Minh Khoa (gv.nn2@demo.vn) |
-| Học kỳ 1 · 2026–2027 | NN105 | Đọc hiểu | NN105-3-HK1 | Đỗ Ngọc Yến (gv.nn4@demo.vn) |
-| Học kỳ 1 · 2026–2027 | NN106 | Viết học thuật | NN106-3-HK1 | Võ Thị Ánh (tk.nn@demo.vn) |
-| Học kỳ 1 · 2026–2027 | NN107 | Biên dịch | NN107-3-HK1 | Đặng Minh Khoa (gv.nn2@demo.vn) |
-| Học kỳ 1 · 2026–2027 | NN108 | Phiên dịch | NN108-3-HK1 | Bùi Thanh Sơn (gv.nn3@demo.vn) |
+| Học kỳ | Môn học | Lớp học phần | Giảng viên |
+|---|---|---|---|
+| Học kỳ 1 · 2026–2027 | Ngữ âm tiếng Anh | NN101-24NN-VLVH01-HK1 | Võ Quốc Việt |
+| Học kỳ 1 · 2026–2027 | Ngữ pháp tiếng Anh | NN102-24NN-VLVH01-HK1 | Võ Khánh An |
+| Học kỳ 1 · 2026–2027 | Nghe hiểu | NN103-24NN-VLVH01-HK1 | Võ Minh Châu |
+| Học kỳ 1 · 2026–2027 | Nói tiếng Anh | NN104-24NN-VLVH01-HK1 | Đặng Minh Anh |
+| Học kỳ 2 · 2026–2027 | Đọc hiểu | NN105-24NN-VLVH01-HK2 | Võ Minh Châu |
+| Học kỳ 2 · 2026–2027 | Viết học thuật | NN106-24NN-VLVH01-HK2 | Đặng Minh Anh |
+| Học kỳ 2 · 2026–2027 | Biên dịch | NN107-24NN-VLVH01-HK2 | Đặng Quốc Bảo |
+| Học kỳ 2 · 2026–2027 | Phiên dịch | NN108-24NN-VLVH01-HK2 | Võ Bảo Ngọc |
 
-### Đợt khảo sát của khoa
+### 24NN-TX01 — Ngoại ngữ khóa 2024 · Đào tạo từ xa
 
-| Tên đợt | Trạng thái mẫu | Trang quản trị |
-|---|---|---|
-| Ngoại ngữ · Kết quả HK2 2025–2026 | closed | /admin/campaigns/cmw3xofsd02jeqgzsd2pd0k3e/report |
-| Ngoại ngữ · Khảo sát giữa HK1 2026–2027 | open | /admin/campaigns/cmw3xoghr031cqgzswn8enfk7/report |
-| Ngoại ngữ · Bản nháp khảo sát HK1 | draft | /admin/campaigns/cmw3xoh9r035qqgzst2slo9im/review |
+| MSSV | Họ tên | Email đăng nhập | Mật khẩu |
+|---|---|---|---|
+| 24900253 | Vũ Minh Anh | 24900253@student.hcmute.edu.vn | vitrung65 |
+| 24900254 | Vũ Quốc Bảo | 24900254@student.hcmute.edu.vn | vitrung65 |
+| 24900255 | Vũ Hoàng Phúc | 24900255@student.hcmute.edu.vn | vitrung65 |
+| 24900256 | Vũ Thảo Linh | 24900256@student.hcmute.edu.vn | vitrung65 |
+| 24900257 | Vũ Thanh Tùng | 24900257@student.hcmute.edu.vn | vitrung65 |
+| 24900258 | Vũ Ngọc Hà | 24900258@student.hcmute.edu.vn | vitrung65 |
+| 24900259 | Vũ Văn Hùng | 24900259@student.hcmute.edu.vn | vitrung65 |
+| 24900260 | Vũ Thùy Dương | 24900260@student.hcmute.edu.vn | vitrung65 |
+| 24900261 | Vũ Minh Quân | 24900261@student.hcmute.edu.vn | vitrung65 |
+| 24900262 | Vũ Thành Đạt | 24900262@student.hcmute.edu.vn | vitrung65 |
+| 24900263 | Vũ Thu Hạnh | 24900263@student.hcmute.edu.vn | vitrung65 |
+| 24900264 | Vũ Gia Huy | 24900264@student.hcmute.edu.vn | vitrung65 |
+| 24900265 | Vũ Ngọc Trâm | 24900265@student.hcmute.edu.vn | vitrung65 |
+| 24900266 | Vũ Đức Khang | 24900266@student.hcmute.edu.vn | vitrung65 |
+| 24900267 | Vũ Bảo Ngọc | 24900267@student.hcmute.edu.vn | vitrung65 |
+| 24900268 | Vũ Quốc Việt | 24900268@student.hcmute.edu.vn | vitrung65 |
+| 24900269 | Vũ Khánh An | 24900269@student.hcmute.edu.vn | vitrung65 |
+| 24900270 | Vũ Minh Châu | 24900270@student.hcmute.edu.vn | vitrung65 |
 
-## Hai trường hợp học khác phân công
-
-| Sinh viên | Email | Học kỳ | Môn học | Giảng viên riêng | Lớp học phần riêng |
-|---|---|---|---|---|---|
-| Nguyễn Ngọc Anh | sv.cntt05@demo.vn | Học kỳ 1 · 2026–2027 | Mạng máy tính | Nguyễn Minh Anh | CNTT105-1-HK1-R |
-| Trần Phương Linh | sv.ck10@demo.vn | Học kỳ 1 · 2026–2027 | Công nghệ chế tạo máy | Võ Thanh Tùng | CK106-2-HK1-R |
-
-Hai sinh viên này vẫn học 4 môn, chỉ đổi nhóm và giảng viên của một môn ở HK1. Dùng quản lý học vụ của sinh viên để thử khôi phục phân công chung.
-
-File này công khai mật khẩu của tài khoản demo. Không dùng các mật khẩu này cho Admin hoặc tài khoản thật.
+| Học kỳ | Môn học | Lớp học phần | Giảng viên |
+|---|---|---|---|
+| Học kỳ 1 · 2026–2027 | Ngữ âm tiếng Anh | NN101-24NN-TX01-HK1 | Võ Khánh An |
+| Học kỳ 1 · 2026–2027 | Ngữ pháp tiếng Anh | NN102-24NN-TX01-HK1 | Võ Minh Châu |
+| Học kỳ 1 · 2026–2027 | Nghe hiểu | NN103-24NN-TX01-HK1 | Đặng Minh Anh |
+| Học kỳ 1 · 2026–2027 | Nói tiếng Anh | NN104-24NN-TX01-HK1 | Đặng Quốc Bảo |
+| Học kỳ 2 · 2026–2027 | Đọc hiểu | NN105-24NN-TX01-HK2 | Đặng Minh Anh |
+| Học kỳ 2 · 2026–2027 | Viết học thuật | NN106-24NN-TX01-HK2 | Đặng Quốc Bảo |
+| Học kỳ 2 · 2026–2027 | Biên dịch | NN107-24NN-TX01-HK2 | Võ Bảo Ngọc |
+| Học kỳ 2 · 2026–2027 | Phiên dịch | NN108-24NN-TX01-HK2 | Võ Quốc Việt |

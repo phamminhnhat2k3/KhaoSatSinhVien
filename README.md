@@ -214,3 +214,23 @@ Tài khoản MySQL trong `.env` cần quyền tạo/xóa database thử. Script 
 Xem [vòng đời và báo cáo khảo sát](docs/VONG_DOI_VA_BAO_CAO_KHAO_SAT.md) để sửa/hủy/sao chép đợt nháp, xem tiến độ và báo cáo, phân biệt thời gian tiếp nhận.
 
 Đợt khảo sát có thể [đánh giá từng giảng viên thực dạy](docs/DANH_GIA_GIANG_VIEN_THUC_DAY.md). Phân công một/nhiều người ở lớp học phần trước khi công bố; phiếu và báo cáo chốt theo người dạy tại thời điểm công bố. Đợt cũ giữ chế độ đánh giá môn.
+
+## Bộ dữ liệu nền 300 tài khoản
+
+Bộ dữ liệu local gồm 270 sinh viên, 30 giảng viên (5 người có thêm quyền trưởng khoa), 5 khoa, 15 lớp hành chính, 3 hệ học, 2 học kỳ, 50 môn và 120 lớp học phần. Mỗi lớp có 18 sinh viên, học 4 môn mỗi kỳ, một giảng viên thực dạy mỗi lớp học phần. Email đăng nhập sinh viên có dạng MSSV@student.hcmute.edu.vn. Các tài khoản mô phỏng không xác nhận hộp thư thật tồn tại. Giảng viên dùng email example.invalid.
+
+Xem kế hoạch, chưa thay dữ liệu:
+
+```powershell
+npm run db:dataset
+```
+
+Thay dữ liệu local bằng bộ mới:
+
+```powershell
+npm run db:dataset -- --apply
+```
+
+Lệnh apply thay toàn bộ dữ liệu nghiệp vụ và tài khoản ngoài Admin. Trước khi thay, lệnh xuất database vào `.data/backups/`, khôi phục thử và đối chiếu số dòng. Giao dịch tạo mới giữ nguyên thông tin và mật khẩu Admin. Chỉ cho phép kết nối MySQL local. Bộ mới có 5 mẫu và 12 đợt nháp, không công bố và không điền sẵn phản hồi. Danh sách đăng nhập và phân công được ghi vào `TAI_KHOAN_MAU.md`. Mật khẩu tài khoản mẫu là `vitrung65`, không áp dụng cho Admin.
+
+Các hồ sơ ngoài thông tin học tập được người dùng cung cấp là mô phỏng. Bộ dữ liệu không chứa CCCD, địa chỉ nhà, số điện thoại hay tôn giáo.

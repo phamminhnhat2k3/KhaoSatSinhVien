@@ -15,6 +15,7 @@
     "test:integration": "vitest run src/modules/response/response.integration.test.ts",
     "test:e2e": "playwright test",
     "test:e2e:isolated": "node scripts/run-feature-tests.mjs",
+    "db:dataset": "node --env-file=.env --import tsx prisma/replace-dataset.ts",
     "db:push": "prisma db push",
     "db:migrate": "prisma migrate deploy",
     "db:admin": "node --env-file=.env --import tsx prisma/create-admin.ts",
