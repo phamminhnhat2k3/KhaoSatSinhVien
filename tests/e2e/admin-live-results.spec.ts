@@ -36,12 +36,15 @@ test.describe("kết quả trực tiếp của admin", () => {
     await expect(page.getByRole("heading", { name: "Tổng quan toàn trường" })).toBeVisible();
     await expect(page.getByRole("region", { name: "Báo cáo tổng hợp" })).toContainText("Mức hài lòng");
     await expect(page.getByRole("region", { name: "Báo cáo tổng hợp" })).toContainText("4");
+    await expect(page.getByRole("region", { name: "Điểm theo từng câu" })).toContainText("4/5");
     await db.surveyParticipation.update({ where: { campaignId_studentId: { campaignId, studentId: secondStudentId } }, data: { status: "COMPLETED" } });
     await db.submission.create({ data: { campaignId, answers: { create: { questionId, value: "5" } } } });
     await page.getByRole("button", { name: "Cập nhật ngay" }).click();
     await expect(page.getByRole("region", { name: "Báo cáo tổng hợp" })).toContainText("4.5");
     await expect(page.locator(".admin-results-detail")).toContainText("2 phiếu đã nộp");
     await page.goto(`/admin/campaigns/${campaignId}/responses`);
+    await expect(page.getByRole("region", { name: "Tình hình đợt khảo sát" })).toContainText("2");
+    await expect(page.getByRole("region", { name: "Điểm theo từng câu" })).toContainText("4.5/5");
     const question = page.locator(".report-question-detail").first();
     await expect(question.locator("summary")).toContainText("4.5/5 điểm");
     await question.locator("summary").click();

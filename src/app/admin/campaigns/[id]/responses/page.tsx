@@ -15,7 +15,7 @@ export default async function ResponsesPage({ params, searchParams }: { params: 
   const { id } = await params;
   const query = await searchParams;
   const individual = query.view === "individual";
-  const campaign = await db.surveyCampaign.findUnique({ where: { id }, select: { title: true, status: true, _count: { select: { submissions: true } } } });
+  const campaign = await db.surveyCampaign.findUnique({ where: { id }, select: { title: true, status: true, _count: { select: { submissions: true, participations: true } } } });
   if (!campaign) notFound();
   const pages = Math.max(1, Math.ceil(campaign._count.submissions / 20));
   const requestedPage = Number.parseInt(query.page ?? "1", 10) || 1;
@@ -28,8 +28,9 @@ export default async function ResponsesPage({ params, searchParams }: { params: 
     <Link className="text-button" href="/admin">← Quản lý khảo sát</Link>
     <p className="eyebrow">Kết quả đợt khảo sát</p>
     <h1 className="admin-response-title">{campaign.title}</h1>
-    <div className="section-heading admin-response-intro"><p className="muted">{campaign._count.submissions} phiếu đã nộp · chọn cách xem phù hợp bên dưới.</p>{campaign.status === "PUBLISHED" && <LiveReportRefresh/>}</div>
-    <nav className="actions" aria-label="Điều hướng kết quả"><Link className="button secondary" href="/admin/results">Tổng quan toàn trường</Link><Link className="button secondary" href={`/admin/campaigns/${id}/report`}>Tiến độ theo lớp</Link></nav>
+    <div className="section-heading admin-response-intro"><p className="muted">Xem số liệu tổng hợp trước, mở từng câu hoặc chuyển sang các phiếu đã gửi.</p>{campaign.status === "PUBLISHED" && <LiveReportRefresh/>}</div>
+    <section className="admin-response-overview" aria-label="Tình hình đợt khảo sát"><div><span>Được giao</span><strong>{campaign._count.participations}</strong><small>lượt nhận phiếu</small></div><div><span>Đã nộp</span><strong>{campaign._count.submissions}</strong><small>phiếu ẩn danh</small></div><div><span>Tỷ lệ nộp</span><strong>{campaign._count.participations ? Math.round(campaign._count.submissions / campaign._count.participations * 100) : 0}%</strong><small>trên số lượt được giao</small></div></section>
+    <nav className="actions admin-response-links" aria-label="Điều hướng kết quả"><Link className="text-button" href="/admin/results">← Tổng quan toàn trường</Link><Link className="text-button" href={`/admin/campaigns/${id}/report`}>Tiến độ theo lớp →</Link></nav>
     <nav className="admin-response-tabs" aria-label="Cách xem kết quả"><Link href={`/admin/campaigns/${id}/responses`} aria-current={!individual ? "page" : undefined}>Tổng hợp theo câu hỏi</Link><Link href={`/admin/campaigns/${id}/responses?view=individual`} aria-current={individual ? "page" : undefined}>Từng phiếu ẩn danh ({campaign._count.submissions})</Link></nav>
     {!individual && (error ? <section className="card section-title" role="status"><h2>Chưa có kết quả tổng hợp</h2><p>{error}</p></section> : report && <ReportViewer report={report} questionDetails/>)}
     {individual && <section className="card admin-raw-submissions" aria-label="Danh sách từng phiếu ẩn danh">
