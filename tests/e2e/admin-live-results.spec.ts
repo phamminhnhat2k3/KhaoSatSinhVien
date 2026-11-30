@@ -41,6 +41,11 @@ test.describe("kết quả trực tiếp của admin", () => {
     await page.getByRole("button", { name: "Cập nhật ngay" }).click();
     await expect(page.getByRole("region", { name: "Báo cáo tổng hợp" })).toContainText("4.5");
     await expect(page.locator(".admin-results-detail")).toContainText("2 phiếu đã nộp");
+    await page.goto(`/admin/campaigns/${campaignId}/responses`);
+    await expect(page.getByRole("region", { name: "Báo cáo tổng hợp" })).toContainText("4.5");
+    await expect(page.getByRole("link", { name: /Phiếu 1/ })).toBeHidden();
+    await page.getByText("Xem từng phiếu ẩn danh (2)").click();
+    await expect(page.getByRole("link", { name: /Phiếu 1/ })).toBeVisible();
     await page.setViewportSize({ width: 390, height: 844 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   });
